@@ -388,38 +388,125 @@ export default function Home() {
   /* ---------------- Home / resume ---------------- */
   if (step === "home") {
     const latestIncomplete = assessments.find((a) => !a.complete);
+    const sectorIcon = (s) => (s === "Healthcare" ? "🏥" : s === "Finance" ? "💰" : "🎓");
+
     return (
-      <div className="card">
-        <div className="userbar">Signed in as <b>{userName}</b>
-          <a onClick={logout}>Log out</a></div>
-        <h1>Your assessments</h1>
-        <p className="muted">Self-attestation trail — not a certification. Continue an in-progress assessment or start a new one.</p>
-        {latestIncomplete && (
-          <button onClick={() => continueAssessment(latestIncomplete.id)} disabled={busy}>
-            {busy ? "Loading…" : `Continue ${latestIncomplete.institution_name} (${latestIncomplete.answered}/${latestIncomplete.total})`}
-          </button>
-        )}
-        {assessments.length === 0 && <p className="muted" style={{ marginTop: 12 }}>No assessments yet.</p>}
-        <ul className="alist">
-          {assessments.map((a) => (
-            <li key={a.id}>
+      <div className="animate-fade-in" style={{ maxWidth: 880, margin: "0 auto" }}>
+        <div className="card" style={{ padding: "28px 32px" }}>
+          <div className="userbar">
+            <span>Signed in as <b>{userName}</b></span>
+            <a onClick={logout}>Sign out</a>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, marginBottom: 20 }}>
+            <div>
+              <h1 style={{ fontSize: "1.6rem", marginBottom: 4 }}>Your Governance Assessments</h1>
+              <p className="muted">
+                Self-attestation audits across Education, Healthcare, and Finance sectors.
+              </p>
+            </div>
+            <button className="btn-gradient" disabled={busy} onClick={() => setStep("profile")} style={{ padding: "10px 20px" }}>
+              + New Assessment
+            </button>
+          </div>
+
+          {latestIncomplete && (
+            <div style={{
+              background: "linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%)",
+              border: "1px solid #bfdbfe", borderRadius: 10, padding: "16px 20px",
+              display: "flex", justifyContent: "space-between", alignItems: "center",
+              flexWrap: "wrap", gap: 14, marginBottom: 20
+            }}>
               <div>
-                <b>{a.institution_name}</b>
-                <div className="meta">
-                  {a.sector || "Education"} · {fmtDate(a.created_at)} · {a.answered}/{a.total} answered
-                  {a.complete ? " · complete" : " · in progress"}
+                <span style={{ fontSize: "0.75rem", fontWeight: 800, color: "var(--brand-primary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Active Audit In Progress
+                </span>
+                <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "#1e3a8a", marginTop: 2 }}>
+                  {latestIncomplete.institution_name}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#475569", marginTop: 2 }}>
+                  {latestIncomplete.answered} of {latestIncomplete.total} controls completed
                 </div>
               </div>
-              <div className="rowbtns">
-                <button onClick={() => continueAssessment(a.id)} disabled={busy}>Continue</button>
-                <button className="secondary" onClick={() => viewReport(a.id)} disabled={busy}>Report</button>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <button className="secondary" disabled={busy} onClick={() => setStep("profile")}>
-          New Assessment
-        </button>
+              <button
+                className="btn-gradient"
+                onClick={() => continueAssessment(latestIncomplete.id)}
+                disabled={busy}
+                style={{ padding: "9px 20px" }}
+              >
+                {busy ? "Loading…" : `Resume ${latestIncomplete.institution_name} →`}
+              </button>
+            </div>
+          )}
+
+          {assessments.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "40px 20px", background: "var(--bg-surface-subtle)", borderRadius: 12 }}>
+              <div style={{ fontSize: "2rem", marginBottom: 8 }}>📋</div>
+              <h3 style={{ fontSize: "1.1rem", marginBottom: 6 }}>No assessments created yet</h3>
+              <p className="muted" style={{ marginBottom: 18 }}>
+                Configure your institution profile to generate a tailored audit checklist.
+              </p>
+              <button className="btn-gradient" onClick={() => setStep("profile")}>
+                Start First Assessment →
+              </button>
+            </div>
+          ) : (
+            <ul className="alist">
+              {assessments.map((a) => {
+                const isComplete = a.complete;
+                return (
+                  <li key={a.id}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                      <div style={{
+                        width: 40, height: 40, borderRadius: 8, background: "var(--bg-surface-subtle)",
+                        display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20
+                      }}>
+                        {sectorIcon(a.sector)}
+                      </div>
+                      <div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontWeight: 700, fontSize: "1.05rem", color: "#0f172a" }}>
+                            {a.institution_name}
+                          </span>
+                          <span style={{
+                            fontSize: "0.72rem", fontWeight: 700, padding: "2px 8px", borderRadius: 12,
+                            background: isComplete ? "var(--status-pass-bg)" : "var(--status-warn-bg)",
+                            color: isComplete ? "var(--status-pass)" : "var(--status-warn)",
+                            border: `1px solid ${isComplete ? "var(--status-pass-border)" : "var(--status-warn-border)"}`
+                          }}>
+                            {isComplete ? "Complete" : "In Progress"}
+                          </span>
+                        </div>
+                        <div className="meta">
+                          {a.sector || "Education"} · {fmtDate(a.created_at)} · <b>{a.answered}/{a.total} answered</b>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="rowbtns">
+                      <button
+                        className="btn-secondary"
+                        onClick={() => continueAssessment(a.id)}
+                        disabled={busy}
+                        style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+                      >
+                        Continue Audit
+                      </button>
+                      <button
+                        className="btn-gradient"
+                        onClick={() => viewReport(a.id)}
+                        disabled={busy}
+                        style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+                      >
+                        View Report 📊
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       </div>
     );
   }

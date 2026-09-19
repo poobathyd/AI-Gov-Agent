@@ -896,6 +896,136 @@ button.btn-secondary:hover {
 }
 
 /* ==========================================================================
+   Assessment List & Userbar Helpers
+   ========================================================================== */
+
+.userbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.userbar a {
+  color: var(--brand-primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  margin-left: 8px;
+}
+
+.userbar a:hover {
+  text-decoration: underline;
+}
+
+.alist {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 18px 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alist li {
+  list-style: none !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.alist li:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.alist .meta {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.alist button {
+  margin-top: 0;
+}
+
+.rowbtns {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.authcard {
+  max-width: 440px;
+  margin: 40px auto;
+  padding: 32px;
+}
+
+.autherr {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.authswitch {
+  font-size: 0.85rem;
+  margin-top: 14px;
+  color: #64748b;
+}
+
+.authswitch a {
+  color: var(--brand-primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.authswitch a:hover {
+  text-decoration: underline;
+}
+
+.consentrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  margin: 14px 0 6px;
+  color: #475569;
+}
+
+.secondary {
+  background: var(--bg-surface-subtle) !important;
+  color: var(--brand-slate) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+.secondary:hover {
+  background: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-1px) !important;
+}
+
+.muted {
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+/* ==========================================================================
    Reduced Motion Accessibility
    ========================================================================== */
 
