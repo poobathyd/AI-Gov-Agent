@@ -1,0 +1,1464 @@
+[
+ {
+  "qid": "F-GV-1",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "A board-approved AI policy is in force that covers the full AI/ML lifecycle (approval, development, deployment, change control, retirement) and defines permitted and prohibited uses.",
+  "reference": "RBI FREE-AI (Governance pillar, committee report / guidance); ISO 42001 Cl.5.2",
+  "evidence": "Board-approved AI policy; board minutes recording approval",
+  "applies_to": "RBI-regulated only",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.4-5",
+  "sources": [
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-2",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "An AI governance committee exists with a charter and cross-functional membership (risk, compliance, model risk, technology, business, data protection) that meets on a defined cadence.",
+  "reference": "ISO 42001 Cl.5.3; RBI FREE-AI (Governance)",
+  "evidence": "Committee charter, membership, minutes",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-3",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "The board / senior management receives periodic management information on AI risk (inventory, incidents, model performance, breaches) and provides documented oversight.",
+  "reference": "ISO 42001 Cl.9.3; RBI FREE-AI (Governance)",
+  "evidence": "Board/committee MI packs, oversight minutes",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-4",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "A named senior owner (e.g., CRO or Head of Model Risk) is accountable for AI outcomes, and the entity explicitly accepts accountability for AI-driven decisions rather than deferring to vendors.",
+  "reference": "RBI Sutra 5 (accountability); ISO 42001 Cl.5.3",
+  "evidence": "Role mandate, accountability statement",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-5",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "AI objectives and risk appetite are documented and aligned with the enterprise risk framework, with roles and responsibilities defined across the three lines of defence.",
+  "reference": "ISO 42001 Cl.6.2, 5.3",
+  "evidence": "AI risk-appetite statement, 3-LoD mapping",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-6",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "Responsible-AI principles (RBI FREE-AI Sutras) are adopted and operationalised into policies and standards.",
+  "reference": "RBI FREE-AI Sutras (committee report / guidance); OECD AI Principles",
+  "evidence": "Responsible-AI principles document mapped to controls",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "F-GV-7",
+  "sector": "Finance",
+  "module_id": "F1",
+  "qtype": "Maturity",
+  "text": "Adequate resources and competence are assigned to AI governance (skilled model-risk/validation staff, training, budget).",
+  "reference": "ISO 42001 Cl.7.1–7.2",
+  "evidence": "Org chart, training records, budget",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-1",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "A comprehensive model inventory captures all AI/ML models with ownership, purpose, and risk tiering by materiality.",
+  "reference": "SR 11-7; ISO 42001 Cl.6.1, 8.1",
+  "evidence": "Model inventory / register with tiers",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-2",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "An independent model validation function (separate from development) validates models before production and on a risk-based periodic basis.",
+  "reference": "SR 11-7 (independent validation)",
+  "evidence": "Validation reports, independence mandate",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-3",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Model development standards require documentation of data, assumptions, methodology and known limitations for each model.",
+  "reference": "SR 11-7; ISO 42001 Cl.7.5",
+  "evidence": "Model development documentation standard + samples",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-4",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Models are subject to sensitivity analysis, benchmarking and stress testing against key assumptions.",
+  "reference": "SR 11-7",
+  "evidence": "Sensitivity/stress test results",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-5",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Ongoing performance monitoring detects model drift/degradation against defined thresholds that trigger review or retirement.",
+  "reference": "RBI FREE-AI; ISO 42001 Cl.9.1",
+  "evidence": "Monitoring dashboards, threshold breach logs",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-6",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "A formal change-control process governs model updates, with defined re-validation triggers and approvals before release.",
+  "reference": "ISO 42001 Cl.8.1; SR 11-7",
+  "evidence": "Change-control records, re-validation triggers",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-7",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "An 'effective challenge' process exists: qualified, independent parties can challenge model design and outcomes, with escalation to the AI/model-risk committee.",
+  "reference": "SR 11-7 (effective challenge)",
+  "evidence": "Challenge logs, escalation records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-8",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Each material model has documented limitations, valid-use boundaries and compensating controls for out-of-scope use.",
+  "reference": "SR 11-7",
+  "evidence": "Model limitation statements",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-MR-9",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Fallback and contingency arrangements exist for model failure (e.g., revert to rules-based or human decisioning) to preserve service and safety.",
+  "reference": "RBI Sutra 7 (resilience); ISO 42001 Cl.8",
+  "evidence": "Fallback procedures, BCP linkage",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-1",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Gate",
+  "text": "Notice and a lawful basis (consent where required) exist for all personal financial data processed by AI systems, with purpose-bound processing.",
+  "reference": "DPDP Act §§5–7; DPDP Rules 2025",
+  "evidence": "Consent notices, consent-manager records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-2",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Gate",
+  "text": "A breach response capability detects and notifies the Data Protection Board and affected data principals within the prescribed timelines.",
+  "reference": "DPDP Act §8(6); DPDP Rules 2025",
+  "evidence": "Breach response SOP, drill records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-3",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Gate",
+  "text": "Data-principal rights are operational: access, correction, erasure and a grievance mechanism with a published contact.",
+  "reference": "DPDP Act §§11–13",
+  "evidence": "Rights-request SOP, grievance log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-4",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Training and input data are governed for quality, lineage and representativeness, with documented sources and controls against unlawful or biased data.",
+  "reference": "ISO 42001 Cl.7.4; RBI FREE-AI (data)",
+  "evidence": "Data lineage records, data quality controls",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-5",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Purpose limitation, data minimization and retention/erasure schedules are applied to data used for AI training and inference.",
+  "reference": "DPDP §§5–6, 8(7)",
+  "evidence": "Data map, retention schedule",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-6",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Significant Data Fiduciary obligations are met where applicable: DPIA, independent audit, and a Data Protection Officer.",
+  "reference": "DPDP Act §10; DPDP Rules 2025",
+  "evidence": "DPIA, audit reports, DPO appointment",
+  "applies_to": "Large / SDF only",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-7",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Data shared with third-party or cloud AI services is controlled through processor terms, encryption, and data-localization where required by regulation.",
+  "reference": "DPDP §8(2); RBI outsourcing/storage norms",
+  "evidence": "Processor contracts, architecture review",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-DG-8",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Access controls and segregation are enforced on data used for model training and inference, with logging of access.",
+  "reference": "ISO 27001 A.8; DPDP §8(5)",
+  "evidence": "Access matrix, logs",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/27001",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "ISO 27001",
+    "url": "https://www.iso.org/standard/27001"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-1",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Credit, underwriting and pricing models are tested for bias and disparate impact across protected and proxy attributes before and after deployment.",
+  "reference": "RBI FREE-AI Sutra 4 / conduct (guidance); EU AI Act Art.10/15 (overlay if offering in the EU)",
+  "evidence": "Bias/disparate-impact test reports",
+  "applies_to": "Credit/underwriting AI only",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RBI FREE-AI (guidance)",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   },
+   {
+    "label": "EU AI Act (overlay)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-2",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Proxy-discrimination analysis identifies features that act as proxies for protected attributes, with mitigation where found.",
+  "reference": "EU AI Act; fair-lending practice",
+  "evidence": "Proxy analysis, feature review",
+  "applies_to": "Credit/underwriting AI only",
+  "focus_areas": "Credit & Lending",
+  "weight": 2,
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-3",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Fairness metrics are defined, thresholds set, and monitored post-deployment with alerting on breach.",
+  "reference": "ISO 42001 Annex A; NIST AI RMF (Measure)",
+  "evidence": "Fairness monitoring dashboards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-4",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Training data adequacy and representativeness are assessed for target customer segments, including thin-file / underserved populations.",
+  "reference": "ISO 42001 Annex A; RBI Sutra 4 (inclusion)",
+  "evidence": "Data representativeness analysis",
+  "applies_to": "All",
+  "focus_areas": "Credit & Lending",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-5",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "When bias is detected, documented remediation is performed and the model is re-tested before continued use.",
+  "reference": "ISO 42001 Cl.10; NIST (Manage)",
+  "evidence": "Remediation records, re-test results",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "F-FB-6",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Accessibility and inclusion are considered in customer-facing AI (language, disability, digital literacy).",
+  "reference": "RBI Sutra 4; RPwD Act 2016",
+  "evidence": "Accessibility review",
+  "applies_to": "All",
+  "focus_areas": "Customer Service",
+  "weight": 1,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "RPwD Act",
+    "url": "https://www.indiacode.nic.in/handle/123456789/15939"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-1",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Explainability appropriate to each model's materiality is available, including reason codes for customer-affecting decisions.",
+  "reference": "RBI Sutra 6; EU AI Act Art.13",
+  "evidence": "Explainability method, reason-code catalogue",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-2",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Customers are informed when AI materially drives a decision affecting them, with an option to seek human review/override.",
+  "reference": "RBI Sutra 2 (disclosure + override)",
+  "evidence": "Disclosure notices, override workflow",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-3",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Model documentation / model cards are maintained per model (intended use, data, performance, limitations, owner).",
+  "reference": "ISO 42001 Cl.7.5",
+  "evidence": "Model cards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-4",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Generative-AI use is disclosed, outputs are reviewed, and guardrails are applied for customer-facing or advisory GenAI (hallucination, unsuitable advice).",
+  "reference": "RBI FREE-AI; SEBI conduct",
+  "evidence": "GenAI policy, guardrail configuration",
+  "applies_to": "All",
+  "focus_areas": "Customer Service; Advisory & Trading",
+  "weight": 2,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   },
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-5",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "AI decisions are traceable and auditable end-to-end: inputs, model version, and outputs are logged and retained.",
+  "reference": "ISO 42001 Cl.9; SR 11-7",
+  "evidence": "Decision/audit logs, retention policy",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-TR-6",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Marketing and customer communications about AI-based products are fair, clear and not misleading.",
+  "reference": "Consumer Protection Act 2019; RBI/SEBI conduct",
+  "evidence": "Comms review sign-off",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://consumeraffairs.nic.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "Consumer Protection Act",
+    "url": "https://consumeraffairs.nic.in/"
+   },
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-1",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "For AI-declined or adverse credit / insurance decisions, specific principal reasons (adverse-action reasons) are provided to the customer.",
+  "reference": "RBI fair-practices / conduct (guidance); EU AI Act transparency (overlay if offering in the EU)",
+  "evidence": "Adverse-action templates, sample communications",
+  "applies_to": "Credit/underwriting AI only",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "EU AI Act (overlay)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-2",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "A grievance-redress mechanism specifically handles complaints about AI-driven decisions, with tracking and turnaround times.",
+  "reference": "RBI/SEBI grievance frameworks",
+  "evidence": "Grievance SOP, AI-tagged complaint logs",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-3",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Human review is available and used for significant or high-impact automated decisions before they take effect.",
+  "reference": "RBI Sutra 2; EU AI Act Art.14",
+  "evidence": "Human-in-the-loop workflow, review records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-4",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Suitability / appropriateness checks are applied to AI-recommended investment products before they are offered to investors.",
+  "reference": "SEBI conduct; SEBI AI/ML 2025",
+  "evidence": "Suitability logic, exception reports",
+  "applies_to": "SEBI-regulated only",
+  "focus_areas": "Advisory & Trading",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   },
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-5",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Investors are given clear disclosure where AI/ML materially drives advisory recommendations or trade execution.",
+  "reference": "SEBI AI/ML Consultation 2025",
+  "evidence": "Investor disclosures",
+  "applies_to": "SEBI-regulated only",
+  "focus_areas": "Advisory & Trading",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-CP-6",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Market-facing AI is assessed for concentration, herding and systemic-risk effects, with controls where material.",
+  "reference": "SEBI AI/ML 2025",
+  "evidence": "Systemic-risk assessment",
+  "applies_to": "SEBI-regulated only",
+  "focus_areas": "Advisory & Trading",
+  "weight": 1,
+  "source_url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-TV-1",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Maturity",
+  "text": "A pre-production testing framework with documented acceptance criteria and formal sign-off is applied before any model goes live.",
+  "reference": "SEBI AI/ML 2025; ISO 42001 Cl.8",
+  "evidence": "Test plan, acceptance criteria, sign-off",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-TV-2",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Maturity",
+  "text": "Backtesting and champion-challenger comparisons are performed before deployment for material models.",
+  "reference": "SR 11-7",
+  "evidence": "Backtest results, challenger analysis",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-TV-3",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Maturity",
+  "text": "Robustness, adversarial and data-quality testing (including outliers and edge cases) is conducted.",
+  "reference": "NIST AI RMF (Measure); ISO 42001 Cl.8",
+  "evidence": "Robustness/adversarial test reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-TV-4",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Maturity",
+  "text": "User acceptance testing with business plus independent review is performed and results are retained.",
+  "reference": "ISO 42001 Cl.8; SR 11-7",
+  "evidence": "UAT records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-TV-5",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Maturity",
+  "text": "Testing is repeated after material changes and on a periodic basis for models in production.",
+  "reference": "ISO 42001 Cl.8.1",
+  "evidence": "Re-test schedule and records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-SS-1",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "AI systems are within the ISMS scope with access control, audit logging and patching aligned to ISO 27001.",
+  "reference": "ISO 27001; RBI cyber directions",
+  "evidence": "ISMS scope, control mapping",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/27001",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 27001",
+    "url": "https://www.iso.org/standard/27001"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-SS-2",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Defences exist against adversarial ML threats (data poisoning, evasion, model inversion/theft) with monitoring.",
+  "reference": "ISO 42001 Cl.8; NIST AI RMF",
+  "evidence": "Threat model, controls",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "F-SS-3",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Incident response covers AI failures and misuse, with RBI/CERT-In reporting readiness and defined roles.",
+  "reference": "CERT-In Directions 2022; RBI cyber",
+  "evidence": "IR plan incl. AI scenarios",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.cert-in.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CERT-In",
+    "url": "https://www.cert-in.org.in/"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-SS-4",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Business continuity and disaster recovery address AI-dependent critical processes.",
+  "reference": "ISO 22301; ISO 42001 Cl.8",
+  "evidence": "BCP/DR plans with AI dependencies",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/75106.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 22301",
+    "url": "https://www.iso.org/standard/75106.html"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-SS-5",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Security of third-party / API-delivered AI (including model supply chain) is assessed and monitored.",
+  "reference": "ISO 42001 Cl.8; RBI outsourcing",
+  "evidence": "Third-party security assessments",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-PL-1",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "Vendor / third-party AI is subject to due diligence covering governance, validation evidence, DPDP processor terms and RBI outsourcing norms.",
+  "reference": "DPDP §8(2); RBI outsourcing; ISO 42001 Cl.8",
+  "evidence": "Due-diligence records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-PL-2",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "AI/vendor contracts define audit rights, liability, data-use limits, model-change notification and exit / data-portability obligations.",
+  "reference": "ISO 42001 Cl.8; RBI outsourcing",
+  "evidence": "Contract templates / clauses",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-PL-3",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "A discovery process identifies unsanctioned ('shadow') AI use and keeps the AI inventory complete.",
+  "reference": "ISO 42001 Cl.7.5, 8.1",
+  "evidence": "Discovery process, updated inventory",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-PL-4",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "Version control and reproducibility are maintained for data, code and model artefacts to support audit and rollback.",
+  "reference": "ISO 42001 Cl.8; SR 11-7",
+  "evidence": "Versioning system, reproducibility records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "F-PL-5",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "Model decommissioning / retirement follows a controlled process with data handling per DPDP retention rules.",
+  "reference": "ISO 42001 Cl.8; DPDP §8(7)",
+  "evidence": "Decommissioning SOP",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "F-MA-1",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "AI-governance KPIs / management information are reported to the AI committee or board on a defined cadence.",
+  "reference": "ISO 42001 Cl.9.1; RBI FREE-AI (Assurance)",
+  "evidence": "KPI dashboards, reporting cadence",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "F-MA-2",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "Independent internal audit periodically reviews AI/ML models and the AI management system, with findings tracked.",
+  "reference": "ISO 42001 Cl.9.2; RBI FREE-AI (Assurance)",
+  "evidence": "Internal audit plan and reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "F-MA-3",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "Management review of the AI management system tracks corrective actions (CAPA) to closure.",
+  "reference": "ISO 42001 Cl.9.3, 10.1–10.2",
+  "evidence": "Management review minutes, CAPA log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "F-MA-4",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "A regulatory-audit-ready evidence pack (policies, validation, monitoring, incidents) is maintained and current.",
+  "reference": "RBI/SEBI supervisory expectations",
+  "evidence": "Evidence repository",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "F-MA-5",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "Continual improvement operates with a defined re-assessment cadence and trend tracking of scores over time.",
+  "reference": "ISO 42001 Cl.10",
+  "evidence": "Prior assessments, trend reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ }
+]

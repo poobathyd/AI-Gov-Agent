@@ -1,0 +1,701 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import {
+  RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
+  PieChart, Pie,
+} from "recharts";
+
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+const SECTORS = ["Education", "Healthcare", "Finance"];  // Manufacturing to follow
+
+// Sector-specific profile fields. The label above the name input adapts per sector.
+const PROFILE_FIELDS_BY_SECTOR = {
+  Education: [
+    ["institution_type", "Institution type", ["Central Univ", "State Univ", "Deemed Univ", "Private Univ", "Autonomous College", "Affiliated College", "IIT-NIT-IIIT", "Other"]],
+    ["regulator", "Regulatory affiliation", ["UGC", "AICTE", "Both", "Other"]],
+    ["size", "Student strength", ["<2k", "2k-10k", "10k-30k", ">30k"]],
+    ["research_intensity", "Research intensity", ["Low", "Medium", "High"]],
+    ["location_tier", "Location tier", ["Metro", "Tier-1", "Tier-2", "Tier-3"]],
+    ["minors_enrolled", "Students under 18 enrolled?", ["Yes", "No", "Unsure"]],
+  ],
+  Healthcare: [
+    ["facility_type", "Facility type", ["Hospital", "Clinic", "Diagnostic lab", "Telemedicine", "Other"]],
+    ["specialty", "Primary specialty", ["Multi-specialty", "Cardiology", "Radiology / Imaging", "Oncology", "Pathology / Lab", "Other"]],
+    ["nabh_status", "NABH accreditation", ["Accredited", "In progress", "Not accredited"]],
+    ["size", "Size", ["OPD-only / <100 beds", "100-500 beds", ">500 beds"]],
+    ["paediatric", "Treats patients under 18?", ["Yes", "No", "Unsure"]],
+    ["samd_in_use", "Uses AI/ML clinical tools (SaMD)?", ["Yes", "No", "Unsure"]],
+    ["serves_us_eu", "Serves US / EU patients?", ["No", "Yes"]],
+  ],
+  Finance: [
+    ["entity_type", "Entity type", ["Bank", "NBFC", "Payment System Operator", "Fintech", "Broker / AMC", "Insurer", "Other"]],
+    ["regulator", "Primary regulator", ["RBI", "SEBI", "IRDAI", "Multiple", "Other"]],
+    ["uses_credit_scoring", "Uses AI for credit / underwriting?", ["Yes", "No", "Unsure"]],
+    ["size", "Size (customer base)", ["< 1L customers", "1L-1Cr customers", "> 1Cr customers"]],
+    ["serves_us_eu", "Operates in US / EU?", ["No", "Yes"]],
+  ],
+};
+
+// Default values applied when a sector is selected.
+const PROFILE_DEFAULTS = {
+  Education: {
+    institution_type: "State Univ", regulator: "Both", size: "2k-10k",
+    research_intensity: "Medium", location_tier: "Tier-1", minors_enrolled: "Unsure",
+  },
+  Healthcare: {
+    facility_type: "Hospital", specialty: "Multi-specialty", nabh_status: "In progress",
+    size: "100-500 beds", paediatric: "Unsure", samd_in_use: "Yes", serves_us_eu: "No",
+  },
+  Finance: {
+    entity_type: "Bank", regulator: "RBI", uses_credit_scoring: "Yes",
+    size: "1L-1Cr customers", serves_us_eu: "No",
+  },
+};
+
+const NAME_LABEL = { Education: "Institution name", Healthcare: "Institution name", Finance: "Entity name" };
+
+const MATURITY = [
+  ["0", "Absent", "Nothing in place; unaware of the requirement."],
+  ["1", "Ad-hoc", "Informal, undocumented, person-dependent efforts."],
+  ["2", "Defined", "Formal, approved policy exists but only partially implemented."],
+  ["3", "Operational", "Implemented institution-wide with verifiable records."],
+  ["4", "Optimized", "Monitored with KPIs, audited, continuously improved."],
+];
+
+export default function Home() {
+  const [token, setToken] = useState(
+    typeof window !== "undefined" ? localStorage.getItem("token") : null);
+  const [userName, setUserName] = useState(
+    typeof window !== "undefined" ? localStorage.getItem("userName") : null);
+  const [step, setStep] = useState(token ? "home" : "auth");
+  const [authMode, setAuthMode] = useState("login");
+  const [authForm, setAuthForm] = useState({ email: "", full_name: "", password: "" });
+  const [authError, setAuthError] = useState("");
+  const [aid, setAid] = useState(null);
+  const [assessments, setAssessments] = useState([]);
+  const [comments, setComments] = useState({});
+  const [evidenceMeta, setEvidenceMeta] = useState({});
+  const [saveState, setSaveState] = useState("idle");
+  const [profile, setProfile] = useState({
+    institution_name: "", sector: "Education",
+    institution_type: "State Univ", regulator: "Both",
+    size: "2k-10k", research_intensity: "Medium", location_tier: "Tier-1",
+    minors_enrolled: "Unsure", self_rating: 2, focus_areas: ["All"],
+  });
+
+  // Switch sector: keep name/self-rating/focus, swap in that sector's default fields.
+  function selectSector(sector) {
+    setProfile((p) => ({
+      institution_name: p.institution_name, self_rating: p.self_rating,
+      focus_areas: ["All"], sector, ...PROFILE_DEFAULTS[sector],
+    }));
+  }
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [report, setReport] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [regConsent, setRegConsent] = useState(false);
+  const saveTimers = useRef({});
+  const tokenRef = useRef(token);
+  tokenRef.current = token;
+  const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
+
+  function authHeaders(tok) {
+    return { "Content-Type": "application/json", Authorization: `Bearer ${tok || tokenRef.current}` };
+  }
+
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userName");
+    setToken(null); setUserName(null); setStep("auth");
+    setAnswers({}); setComments({}); setEvidenceMeta({});
+    setReport(null); setAssessments([]); setAid(null);
+  }
+
+  async function submitAuth() {
+    if (authMode === "register" && !regConsent) {
+      setAuthError("Please agree to the privacy notice to create an account.");
+      return;
+    }
+    setBusy(true); setAuthError("");
+    try {
+      const path = authMode === "login" ? "login" : "register";
+      const body = authMode === "login"
+        ? { email: authForm.email, password: authForm.password }
+        : authForm;
+      const r = await fetch(`${API}/api/auth/${path}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await r.json();
+      if (!r.ok) { setAuthError(data.detail || "Something went wrong"); return; }
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("userName", data.full_name);
+      setToken(data.token); setUserName(data.full_name);
+      await loadAssessments(data.token);
+      setStep("home");
+    } catch { setAuthError("Cannot reach the server — is the backend running?"); }
+    finally { setBusy(false); }
+  }
+
+  async function startAssessment() {
+    setBusy(true);
+    try {
+      const r = await fetch(`${API}/api/assessments`, {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify(profile),
+      });
+      if (r.status === 401) { logout(); return; }
+      const { assessment_id } = await r.json();
+      setAid(assessment_id);
+      setAnswers({}); setComments({}); setEvidenceMeta({}); setReport(null);
+      const qr = await fetch(`${API}/api/assessments/${assessment_id}/questions`,
+        { headers: authHeaders() });
+      setQuestions((await qr.json()).questions);
+      setStep("questions");
+    } finally { setBusy(false); }
+  }
+
+  async function submitAnswers() {
+    setBusy(true);
+    try {
+      Object.values(saveTimers.current).forEach(clearTimeout);
+      const items = questions.map((q) => payloadFor(q.qid, answers, comments));
+      await fetch(`${API}/api/assessments/${aid}/responses`, {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify(items),
+      });
+      const rr = await fetch(`${API}/api/assessments/${aid}/report`,
+        { headers: authHeaders() });
+      setReport(await rr.json());
+      setStep("report");
+    } finally { setBusy(false); }
+  }
+
+
+  async function loadAssessments(tok) {
+    const r = await fetch(`${API}/api/assessments`, { headers: authHeaders(tok) });
+    if (r.status === 401) { logout(); return []; }
+    const data = await r.json();
+    const list = data.assessments || [];
+    setAssessments(list);
+    return list;
+  }
+
+  useEffect(() => {
+    if (!token) return;
+    loadAssessments(token).then(() => setStep("home")).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function payloadFor(qid, nextAnswers, nextComments) {
+    const q = questions.find((x) => x.qid === qid);
+    const ans = (nextAnswers || answers)[qid];
+    const comment = (nextComments || comments)[qid] ?? "";
+    if (!q) return { qid, comment };
+    if (q.qtype === "Gate") {
+      return { qid, gate_result: ans ?? null, score: null, comment };
+    }
+    return { qid, score: ans ?? null, gate_result: null, comment };
+  }
+
+  function persistOne(qid, nextAnswers, nextComments) {
+    if (!aid) return;
+    clearTimeout(saveTimers.current[qid]);
+    setSaveState("pending");
+    saveTimers.current[qid] = setTimeout(async () => {
+      try {
+        const r = await fetch(`${API}/api/assessments/${aid}/responses`, {
+          method: "POST", headers: authHeaders(),
+          body: JSON.stringify([payloadFor(qid, nextAnswers, nextComments)]),
+        });
+        if (r.status === 401) { logout(); return; }
+        setSaveState("saved");
+      } catch {
+        setSaveState("error");
+      }
+    }, 450);
+  }
+
+  function setAnswer(qid, value) {
+    const next = { ...answers, [qid]: value };
+    setAnswers(next);
+    persistOne(qid, next, comments);
+  }
+
+  function setComment(qid, value) {
+    const next = { ...comments, [qid]: value };
+    setComments(next);
+    persistOne(qid, answers, next);
+  }
+
+  async function uploadEvidence(qid, file) {
+    if (!file || !aid) return;
+    if (file.size > MAX_EVIDENCE_BYTES) {
+      alert("Evidence file must be 5MB or smaller.");
+      return;
+    }
+    const fd = new FormData();
+    fd.append("file", file);
+    setSaveState("pending");
+    try {
+      const r = await fetch(`${API}/api/assessments/${aid}/responses/${qid}/evidence`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${tokenRef.current}` },
+        body: fd,
+      });
+      if (r.status === 401) { logout(); return; }
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        alert(data.detail || "Upload failed");
+        setSaveState("error");
+        return;
+      }
+      setEvidenceMeta((m) => ({ ...m, [qid]: { name: file.name } }));
+      setSaveState("saved");
+    } catch {
+      setSaveState("error");
+    }
+  }
+
+  async function continueAssessment(id) {
+    setBusy(true);
+    try {
+      const dr = await fetch(`${API}/api/assessments/${id}`, { headers: authHeaders() });
+      if (dr.status === 401) { logout(); return; }
+      const detail = await dr.json();
+      setAid(id);
+      const p = { ...PROFILE_DEFAULTS[detail.profile?.sector || "Education"], ...detail.profile };
+      if (detail.institution_name) p.institution_name = detail.institution_name;
+      setProfile(p);
+      const nextA = {}, nextC = {}, nextE = {};
+      (detail.responses || []).forEach((row) => {
+        if (row.score != null) nextA[row.qid] = row.score;
+        if (row.gate_result) nextA[row.qid] = row.gate_result;
+        if (row.comment) nextC[row.qid] = row.comment;
+        if (row.has_evidence) nextE[row.qid] = { name: row.evidence_name };
+      });
+      setAnswers(nextA); setComments(nextC); setEvidenceMeta(nextE); setReport(null);
+      const qr = await fetch(`${API}/api/assessments/${id}/questions`, { headers: authHeaders() });
+      setQuestions((await qr.json()).questions);
+      setStep("questions");
+    } finally { setBusy(false); }
+  }
+
+  async function viewReport(id) {
+    setBusy(true);
+    try {
+      const aidToUse = id || aid;
+      const rr = await fetch(`${API}/api/assessments/${aidToUse}/report`, { headers: authHeaders() });
+      if (rr.status === 401) { logout(); return; }
+      setAid(aidToUse);
+      setReport(await rr.json());
+      setStep("report");
+    } finally { setBusy(false); }
+  }
+
+  function fmtDate(s) {
+    if (!s) return "";
+    try { return new Date(s.endsWith("Z") || s.includes("+") ? s : s + "Z").toLocaleString(); }
+    catch { return s; }
+  }
+
+  /* ---------------- Auth ---------------- */
+  if (step === "auth") return (
+    <div className="card authcard">
+      <h1>{authMode === "login" ? "Log in" : "Create your account"}</h1>
+      <p>Your assessments are private to your account.</p>
+      {authMode === "register" && (<>
+        <label>Full name</label>
+        <input type="text" value={authForm.full_name}
+          onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })} />
+      </>)}
+      <label>Email</label>
+      <input type="text" value={authForm.email}
+        onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} />
+      <label>Password {authMode === "register" && <small>(min 8 characters)</small>}</label>
+      <input type="password" value={authForm.password}
+        onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+        onKeyDown={(e) => e.key === "Enter" && submitAuth()} />
+      {authMode === "register" && (
+        <label className="consentrow">
+          <input type="checkbox" checked={regConsent}
+            onChange={(e) => setRegConsent(e.target.checked)} required />
+          <span>I agree to the <a href="/privacy">Privacy notice</a> (account name, email and password hash will be stored).</span>
+        </label>
+      )}
+      {authError && <p className="autherr">{authError}</p>}
+      <button disabled={busy || !authForm.email || !authForm.password || (authMode === "register" && !regConsent)}
+        onClick={submitAuth}>
+        {busy ? "Please wait…" : authMode === "login" ? "Log in" : "Register"}
+      </button>
+      <p className="authswitch">
+        {authMode === "login" ? "No account yet? " : "Already registered? "}
+        <a onClick={() => { setAuthMode(authMode === "login" ? "register" : "login"); setAuthError(""); }}>
+          {authMode === "login" ? "Create one" : "Log in"}
+        </a>
+      </p>
+      <p className="authswitch" style={{ marginTop: 18 }}>
+        <a href="/privacy">Privacy</a>
+        {" · "}
+        <a href="/unsubscribe">Unsubscribe</a>
+      </p>
+    </div>
+  );
+
+
+  /* ---------------- Home / resume ---------------- */
+  if (step === "home") {
+    const latestIncomplete = assessments.find((a) => !a.complete);
+    return (
+      <div className="card">
+        <div className="userbar">Signed in as <b>{userName}</b>
+          <a onClick={logout}>Log out</a></div>
+        <h1>Your assessments</h1>
+        <p className="muted">Self-attestation trail — not a certification. Continue an in-progress assessment or start a new one.</p>
+        {latestIncomplete && (
+          <button onClick={() => continueAssessment(latestIncomplete.id)} disabled={busy}>
+            {busy ? "Loading…" : `Continue ${latestIncomplete.institution_name} (${latestIncomplete.answered}/${latestIncomplete.total})`}
+          </button>
+        )}
+        {assessments.length === 0 && <p className="muted" style={{ marginTop: 12 }}>No assessments yet.</p>}
+        <ul className="alist">
+          {assessments.map((a) => (
+            <li key={a.id}>
+              <div>
+                <b>{a.institution_name}</b>
+                <div className="meta">
+                  {a.sector || "Education"} · {fmtDate(a.created_at)} · {a.answered}/{a.total} answered
+                  {a.complete ? " · complete" : " · in progress"}
+                </div>
+              </div>
+              <div className="rowbtns">
+                <button onClick={() => continueAssessment(a.id)} disabled={busy}>Continue</button>
+                <button className="secondary" onClick={() => viewReport(a.id)} disabled={busy}>Report</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <button className="secondary" disabled={busy} onClick={() => setStep("profile")}>
+          New Assessment
+        </button>
+      </div>
+    );
+  }
+
+  /* ---------------- Profile ---------------- */
+  if (step === "profile") return (
+    <div className="card">
+      <div className="userbar">Signed in as <b>{userName}</b>
+        <a onClick={() => setStep("home")}>My assessments</a>
+        <a onClick={logout}>Log out</a></div>
+      <h1>Institution Profile</h1>
+      <p>The assessment adapts to your answers — applicable questions and weights change.</p>
+      <label>Sector</label>
+      <select value={profile.sector} onChange={(e) => selectSector(e.target.value)}>
+        {SECTORS.map((s) => <option key={s}>{s}</option>)}
+      </select>
+      <label>{NAME_LABEL[profile.sector] || "Institution name"}</label>
+      <input type="text" value={profile.institution_name}
+        onChange={(e) => setProfile({ ...profile, institution_name: e.target.value })}
+        placeholder={{ Healthcare: "e.g., ABC Hospital", Finance: "e.g., ABC Bank" }[profile.sector] || "e.g., ABC University"} />
+      {(PROFILE_FIELDS_BY_SECTOR[profile.sector] || []).map(([key, lbl, opts]) => (
+        <div key={key}>
+          <label>{lbl}</label>
+          <select value={profile[key] ?? opts[0]} onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}>
+            {opts.map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </div>
+      ))}
+      <label>Self-rated AI maturity (1–5)</label>
+      <select value={profile.self_rating}
+        onChange={(e) => setProfile({ ...profile, self_rating: +e.target.value })}>
+        {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+      </select>
+      <button disabled={!profile.institution_name || busy} onClick={startAssessment}>
+        {busy ? "Loading…" : "Start Assessment"}
+      </button>
+    </div>
+  );
+
+  /* ---------------- Questions ---------------- */
+  if (step === "questions") {
+    const byMod = {};
+    questions.forEach((q) => {
+      (byMod[q.module_id] ??= { id: q.module_id, name: q.module, qs: [] }).qs.push(q);
+    });
+    const groups = Object.values(byMod).sort((a, b) => +a.id.slice(1) - +b.id.slice(1));
+    const answered = questions.filter((q) => {
+      const v = answers[q.qid];
+      if (q.qtype === "Maturity") return v != null;
+      if (v === "Pass" || v === "Fail") return true;
+      if (v === "NA") return !!(comments[q.qid] || "").trim();
+      return false;
+    }).length;
+
+    return (
+      <>
+        <div className="card legend">
+          <div className="userbar">Signed in as <b>{userName}</b>
+            <a onClick={() => setStep("home")}>My assessments</a>
+            <a onClick={logout}>Log out</a></div>
+          <h2>How to score — the 0–4 maturity scale</h2>
+          <div className="matgrid">
+            {MATURITY.map(([n, name, desc]) => (
+              <div key={n} className="matcell">
+                <span className="matnum">{n}</span>
+                <b>{name}</b>
+                <span>{desc}</span>
+              </div>
+            ))}
+          </div>
+          <p className="gatenote"><span className="gatechip">GATE</span> Pass/Fail items may be legal duties or policy gates. Failed or unanswered items cap the rating. Marking NA requires a written reason.</p>
+        </div>
+
+        <div className="card">
+          <h1>Assessment <span className="pill">{answered}/{questions.length} answered</span>
+            {saveState === "pending" && <span className="savestatus pending">Saving…</span>}
+            {saveState === "saved" && <span className="savestatus">Saved</span>}
+            {saveState === "error" && <span className="savestatus" style={{ color: "#c62828" }}>Save failed</span>}
+          </h1>
+          {groups.map((g, gi) => (
+            <section key={g.id}>
+              <h2 className="modhead">{gi + 1}. {g.name}</h2>
+              {g.qs.map((q) => (
+                <div key={q.qid} className={`q ${q.qtype === "Gate" ? "gate" : ""}`}>
+                  <div className="mod">{q.qid}{q.qtype === "Gate" &&
+                    <span className="gatechip">GATE</span>}</div>
+                  <div>{q.text}</div>
+                  <div className="ref">
+                    {q.reference}
+                    {q.sources && q.sources.length > 0 && (
+                      <> · Sources: {q.sources.map((s, i) => (
+                        <span key={s.url}>
+                          {i > 0 && ", "}
+                          <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                        </span>
+                      ))}</>
+                    )}
+                    {q.reviewed_on && <span className="reviewed"> · Reviewed {q.reviewed_on}</span>}
+                    {q.iso42001 && <span className="isotag"> · ISO 42001: {q.iso42001}</span>}
+                  </div>
+                  {q.evidence && (
+                    <div className="evhint"><b>Evidence that would satisfy this control:</b> {q.evidence}</div>
+                  )}
+                  <div className="scale">
+                    {q.qtype === "Gate"
+                      ? ["Pass", "Fail", "NA"].map((v) => (
+                          <button key={v} className={answers[q.qid] === v ? "sel" : ""}
+                            onClick={() => setAnswer(q.qid, v)}>{v}</button>))
+                      : MATURITY.map(([n, name]) => (
+                          <button key={n} className={answers[q.qid] === +n ? "sel" : ""}
+                            title={MATURITY[+n][2]}
+                            onClick={() => setAnswer(q.qid, +n)}>
+                            {n}<small>{name}</small>
+                          </button>))}
+                  </div>
+                  {q.qtype === "Gate" && answers[q.qid] === "NA" && !(comments[q.qid] || "").trim() && (
+                    <p className="warnnote">NA requires a written reason. Without it this gate is treated as unanswered (failed).</p>
+                  )}
+                  <textarea className="qcomment"
+                    placeholder={q.qtype === "Gate" && answers[q.qid] === "NA"
+                      ? "Required: why this gate does not apply"
+                      : "Comment / attestation note (optional)"}
+                    value={comments[q.qid] || ""}
+                    onChange={(e) => setComment(q.qid, e.target.value)} />
+                  <div className="qmeta">
+                    <label className="qfile">
+                      Evidence (PDF/PNG/JPG, max 5MB)
+                      <input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadEvidence(q.qid, f); e.target.value = ""; }} />
+                    </label>
+                    {evidenceMeta[q.qid]?.name && <span>{evidenceMeta[q.qid].name}</span>}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ))}
+          <button disabled={busy} onClick={submitAnswers}>
+            {busy ? "Scoring…" : "Generate Report"}
+          </button>
+        </div>
+      </>
+    );
+  }
+
+  /* ---------------- Dashboard ---------------- */
+  const radarData = report.modules.map((m) => ({ mod: m.module_id, Score: m.score_pct, full: m.module }));
+  // Ranked weakest-first so the report reads as a priority list.
+  const barData = report.modules
+    .map((m) => ({ name: m.module_id, pct: m.score_pct, full: m.module }))
+    .sort((a, b) => a.pct - b.pct);
+  const gatesPassed = report.gates.filter((g) => g.result === "Pass").length;
+  const barColor = (p) => (p >= 80 ? "#2e7d32" : p >= 60 ? "#f9a825" : p >= 40 ? "#ec835a" : "#c62828");
+
+  const donut = [
+    { name: "score", value: report.overall_pct },
+    { name: "rest", value: Math.max(0, 100 - report.overall_pct) },
+  ];
+  const isoData = (report.iso42001 || []).map((a) => ({
+    code: a.code, label: a.label, na: a.pct == null, status: a.status,
+    pct: a.pct == null ? 0 : a.pct,
+  }));
+  const isoColor = (a) => a.na ? "#c8cfd8"
+    : a.status === "covered" ? "#2e7d32" : a.status === "partial" ? "#f9a825" : "#c62828";
+
+  const ChartTip = ({ active, payload }) => active && payload?.length ? (
+    <div className="charttip">
+      <b>{payload[0].payload.full}</b><br />{payload[0].value}%
+    </div>
+  ) : null;
+  const IsoTip = ({ active, payload }) => active && payload?.length ? (
+    <div className="charttip">
+      <b>{payload[0].payload.code} · {payload[0].payload.label}</b><br />
+      {payload[0].payload.na ? "n/a — not applicable" : payload[0].value + "% covered"}
+    </div>
+  ) : null;
+
+  return (
+    <>
+      <div className="card">
+        <div className="userbar">Signed in as <b>{userName}</b>
+          <a onClick={() => setStep("home")}>My assessments</a>
+          <a onClick={logout}>Log out</a></div>
+        <h1>{report.institution} — AI Governance Dashboard</h1>
+        <div className="statgrid">
+          <div className="stat">
+            <div style={{ position: "relative", width: 96, height: 96 }}>
+              <ResponsiveContainer width={96} height={96}>
+                <PieChart>
+                  <Pie data={donut} dataKey="value" innerRadius={34} outerRadius={46}
+                    startAngle={90} endAngle={-270} stroke="none" isAnimationActive={false}>
+                    <Cell fill={report.compliant ? "#1f3864" : "#c62828"} />
+                    <Cell fill="#e8ecf5" />
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 }}>
+                {report.overall_pct}%
+              </div>
+            </div>
+            <span>Overall Maturity</span>
+          </div>
+          <div className="stat">
+            <div className={`bigval ${!report.compliant ? "noncompliant" : ""}`}>{report.rating}</div>
+            <span>Rating Band</span>
+          </div>
+          <div className="stat">
+            <div className={`bigval ${report.gates_failed ? "noncompliant" : "ok"}`}>
+              {gatesPassed}/{report.gates.length}
+            </div>
+            <span>Gates passed</span>
+          </div>
+          <div className="stat">
+            <div className={`bigval ${(report.maturity_unanswered || 0) ? "noncompliant" : ""}`}>
+              {report.maturity_unanswered || 0}
+            </div>
+            <span>Unanswered (counted as Absent)</span>
+          </div>
+        </div>
+        {!report.compliant && (
+          <p className="noncompliant banner"><b>RATING CAPPED:</b> {report.compliance_note ||
+            `${report.gates_failed} gate(s) failed or unanswered. The rating is capped until these are resolved.`}</p>
+        )}
+      </div>
+
+      <div className="chartgrid">
+        <div className="card">
+          <h2>Module Profile</h2>
+          <ResponsiveContainer width="100%" height={300}>
+            <RadarChart data={radarData} outerRadius="72%">
+              <PolarGrid />
+              <PolarAngleAxis dataKey="mod" tick={{ fontSize: 11 }} />
+              <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 9 }} />
+              <Radar dataKey="Score" stroke="#1f3864" fill="#1f3864" fillOpacity={0.35} />
+              <Tooltip content={<ChartTip />} />
+            </RadarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="card">
+          <h2>Module Scores (%)</h2>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={barData} layout="vertical" margin={{ left: 8, right: 16 }}>
+              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10 }} />
+              <YAxis type="category" dataKey="name" width={40} tick={{ fontSize: 11 }} />
+              <Tooltip content={<ChartTip />} />
+              <Bar dataKey="pct" radius={[0, 4, 4, 0]}>
+                {barData.map((d) => <Cell key={d.name} fill={barColor(d.pct)} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {report.iso42001 && (
+        <div className="card">
+          <h2>ISO/IEC 42001 Alignment</h2>
+          <p className="disclaimer">Citation-based mapping to ISO/IEC 42001:2023 clauses and Annex A control
+            categories — shows coverage from your answers, not a certification.</p>
+          <ResponsiveContainer width="100%" height={isoData.length * 26 + 24}>
+            <BarChart data={isoData} layout="vertical" margin={{ left: 8, right: 16 }}>
+              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10 }} tickFormatter={(v) => v + "%"} />
+              <YAxis type="category" dataKey="code" width={56} tick={{ fontSize: 10 }} />
+              <Tooltip content={<IsoTip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
+              <Bar dataKey="pct" radius={[0, 4, 4, 0]}>
+                {isoData.map((a) => <Cell key={a.code} fill={isoColor(a)} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+
+      <div className="card">
+        <h2>Pass/Fail gates</h2>
+        {report.gates.map((g) => (
+          <div key={g.qid} className="gaterow">
+            <span className={`chip ${g.result === "Pass" ? "ok" : g.result === "NA" ? "" : "bad"}`}>
+              {g.result}
+            </span>
+            <div><b>{g.qid}</b> — {g.text}<div className="ref">
+              {g.reference}
+              {g.sources && g.sources.length > 0 && (
+                <> · Sources: {g.sources.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && ", "}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                  </span>
+                ))}</>
+              )}
+              {g.answered_at && <span> Answered {fmtDate(g.answered_at)}</span>}
+                {g.comment && <div className="muted">Note: {g.comment}</div>}
+                {g.reviewed_on && <span className="reviewed"> · Reviewed {g.reviewed_on}</span>}
+            </div></div>
+          </div>
+        ))}
+      </div>
+
+      <div className="card">
+        <h2>Remediation Roadmap</h2>
+        <div className="roadgrid">
+          {Object.entries(report.roadmap).map(([bucket, items]) => (
+            <div key={bucket} className="roadcol">
+              <h2>{bucket} <span className="pill">{items.length}</span></h2>
+              <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p className="disclaimer">Readiness assessment for decision support only — not legal
+          advice and not an ISO/IEC 42001 certification audit.</p>
+        <button onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
+          Back to assessments
+        </button>
+        <button className="secondary" style={{ marginLeft: 8 }}
+          onClick={() => { setStep("profile"); setAnswers({}); setComments({}); setEvidenceMeta({}); setReport(null); setAid(null); }}>
+          New Assessment
+        </button>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "H1",
+  "sector": "Healthcare",
+  "name": "Governance & Leadership",
+  "standards": "ISO 42001 Cl.4–5; MeitY Sutras 1–2, 5; ICMR AI ethics",
+  "focus": "Clinical-AI committee, board-approved AI policy, accountable owners, ethics/IRB pathway",
+  "base_weight": 11
+ },
+ {
+  "id": "H2",
+  "sector": "Healthcare",
+  "name": "Risk Management & Impact Assessment",
+  "standards": "ISO 42001 Cl.6, 8; ISO 23894; NIST AI RMF; EU AI Act high-risk logic",
+  "focus": "AI use-case inventory, clinical high-risk classification, AI/impact assessment, human review",
+  "base_weight": 11
+ },
+ {
+  "id": "H3",
+  "sector": "Healthcare",
+  "name": "Data Governance & Patient Privacy",
+  "standards": "DPDP Act 2023 §§5–13; DPDP Rules 2025; ISO 42001 data controls",
+  "focus": "Consent for sensitive health data, minors, breach response, data-principal rights, SDF readiness",
+  "base_weight": 15
+ },
+ {
+  "id": "H4",
+  "sector": "Healthcare",
+  "name": "Clinical AI & Medical Device Software",
+  "standards": "CDSCO Medical Device Software Guidance 2025; IMDRF; MDR 2017; FDA/EU overlay",
+  "focus": "SaMD/SiMD classification & licensing, Algorithm Change Protocol, validation, labelling, surveillance",
+  "base_weight": 14
+ },
+ {
+  "id": "H5",
+  "sector": "Healthcare",
+  "name": "Clinical Safety & Human Oversight",
+  "standards": "MeitY human-centricity; OECD 1.3–1.4; ABDM CDSS model",
+  "focus": "Clinician-final-call, override logging, fail-safe fallback, robustness, interoperability",
+  "base_weight": 11
+ },
+ {
+  "id": "H6",
+  "sector": "Healthcare",
+  "name": "Fairness, Equity & Bias",
+  "standards": "MeitY Sutra 4; OECD 1.2; ISO 42001 Annex A; RPwD Act 2016",
+  "focus": "Clinical bias across patient groups, data representativeness, accessibility, fairness monitoring",
+  "base_weight": 8
+ },
+ {
+  "id": "H7",
+  "sector": "Healthcare",
+  "name": "Transparency, Explainability & Accountability",
+  "standards": "MeitY Sutras 5–6; OECD 1.3; ISO 42001",
+  "focus": "Patient disclosure of AI use, model cards, explanation & appeal, GenAI documentation",
+  "base_weight": 8
+ },
+ {
+  "id": "H8",
+  "sector": "Healthcare",
+  "name": "Safety, Security & Resilience",
+  "standards": "IT Act 2000; CERT-In Directions 2022; ISO 42001/27001",
+  "focus": "Infosec coverage, access control & logging, model integrity, incident response, continuity",
+  "base_weight": 8
+ },
+ {
+  "id": "H9",
+  "sector": "Healthcare",
+  "name": "Procurement & Lifecycle",
+  "standards": "ISO 42001 Cl.7–8; DPDP §8(2) processor terms; FDA PCCP overlay",
+  "focus": "AI inventory, vendor due diligence, contracts, change control, decommissioning",
+  "base_weight": 7
+ },
+ {
+  "id": "H10",
+  "sector": "Healthcare",
+  "name": "Monitoring, Audit & Post-market Surveillance",
+  "standards": "ISO 42001 Cl.9–10; TPLC lifecycle monitoring",
+  "focus": "KPIs, internal audit, management review, post-market surveillance, re-assessment",
+  "base_weight": 7
+ }
+]

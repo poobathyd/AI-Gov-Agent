@@ -1,0 +1,72 @@
+[
+ {
+  "id": "M1",
+  "name": "Governance & Leadership",
+  "standards": "ISO 42001 Cl.4\u20135; MeitY Sutras 1\u20132, 5; AICTE mandate",
+  "focus": "AI steering committee, AI policy, roles, top-management commitment, AICTE AI plan",
+  "base_weight": 12
+ },
+ {
+  "id": "M2",
+  "name": "Risk Management & Impact Assessment",
+  "standards": "ISO 42001 Cl.6, 8; ISO 23894; NIST AI RMF; EU AI Act risk logic",
+  "focus": "Use-case inventory, risk classification, AI Impact Assessments, human oversight",
+  "base_weight": 12
+ },
+ {
+  "id": "M3",
+  "name": "Data Governance & Privacy",
+  "standards": "DPDP Act 2023 \u00a7\u00a75\u201313; DPDP Rules 2025; ISO 42001 data controls",
+  "focus": "Consent, children's data, breach response, data-principal rights, SDF readiness",
+  "base_weight": 15
+ },
+ {
+  "id": "M4",
+  "name": "Fairness, Equity & Bias",
+  "standards": "MeitY Sutra 4; OECD 1.2; ISO 42001 Annex A; RPwD Act 2016",
+  "focus": "India-specific bias (caste, gender, language, region, socio-economic), accessibility, multilingual",
+  "base_weight": 10
+ },
+ {
+  "id": "M5",
+  "name": "Transparency, Explainability & Accountability",
+  "standards": "MeitY Sutras 5\u20136; OECD 1.3; ISO 42001",
+  "focus": "Disclosure of AI use, GenAI norms, model cards, human appeal",
+  "base_weight": 10
+ },
+ {
+  "id": "M6",
+  "name": "Safety, Security, Resilience & Sustainability",
+  "standards": "MeitY Sutra 7; OECD 1.4; IT Act/CERT-In; ISO 42001 controls",
+  "focus": "Robustness, incident response, continuity, environmental impact",
+  "base_weight": 10
+ },
+ {
+  "id": "M7",
+  "name": "Academic Integrity & Assessment",
+  "standards": "UGC Regulations 2018; UGC AI-in-theses position; UNESCO",
+  "focus": "GenAI disclosure, assessment redesign, detection-as-signal, research integrity",
+  "base_weight": 11
+ },
+ {
+  "id": "M8",
+  "name": "Capacity Building & Culture",
+  "standards": "OECD; MeitY capacity pillar; NEP 2020",
+  "focus": "Faculty/staff/student AI literacy, leadership training, safe experimentation",
+  "base_weight": 8
+ },
+ {
+  "id": "M9",
+  "name": "Operation, Procurement & Lifecycle",
+  "standards": "ISO 42001 Cl.7\u20138; DPDP \u00a78(2) processor terms",
+  "focus": "Vendor due diligence, contracts, AI inventory, change control, decommissioning",
+  "base_weight": 7
+ },
+ {
+  "id": "M10",
+  "name": "Monitoring, Audit & Improvement",
+  "standards": "ISO 42001 Cl.9\u201310",
+  "focus": "KPIs, internal audit, management review, re-assessment tracking",
+  "base_weight": 5
+ }
+]

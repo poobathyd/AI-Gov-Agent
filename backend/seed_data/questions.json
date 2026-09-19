@@ -1,0 +1,1222 @@
+[
+ {
+  "qid": "GL-1",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "A formal AI governance body (steering committee) exists with a charter, cross-functional membership (academic, IT, legal, student rep) and regular meetings.",
+  "reference": "ISO 42001 Cl.5.1, 5.3; MeitY Sutra: accountability",
+  "evidence": "Committee charter, minutes, membership list",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "GL-2",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "A top-management-approved institutional AI policy defines permitted/prohibited AI uses, scope and review cycle.",
+  "reference": "ISO 42001 Cl.5.2",
+  "evidence": "Signed AI policy, approval record",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "GL-3",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "Accountable owners are named for every deployed AI system; a DPO/privacy lead is designated where required.",
+  "reference": "ISO 42001 Cl.5.3; DPDP Rules 2025 (SDF DPO)",
+  "evidence": "RACI matrix, appointment letters",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "GL-4",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "AI objectives are documented and aligned with institutional strategy and NEP 2020 goals.",
+  "reference": "ISO 42001 Cl.6.2; NEP 2020",
+  "evidence": "Strategy document, AI roadmap",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   }
+  ]
+ },
+ {
+  "qid": "GL-5",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "AICTE AI implementation plan prepared, submitted and periodically updated.",
+  "reference": "AICTE 'Year of AI' mandate (2025)",
+  "evidence": "Submitted plan, acknowledgement",
+  "applies_to": "AICTE-affiliated only",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.aicte-india.org/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "AICTE",
+    "url": "https://www.aicte-india.org/"
+   }
+  ]
+ },
+ {
+  "qid": "GL-6",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "Dedicated budget and staffing exist for AI governance activities.",
+  "reference": "ISO 42001 Cl.7.1",
+  "evidence": "Budget line, staffing plan",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "RM-1",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "A maintained inventory lists all AI use cases with risk classification (high/medium/low).",
+  "reference": "ISO 42001 Cl.8; NIST AI RMF (Map)",
+  "evidence": "AI register with risk ratings",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "RM-2",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "A documented risk methodology defines high-risk categories (admissions, assessment/grading, progression decisions, proctoring, scholarships).",
+  "reference": "ISO 23894; EU AI Act Annex III logic (education = high-risk)",
+  "evidence": "Risk methodology document",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/77304.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 23894",
+    "url": "https://www.iso.org/standard/77304.html"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "RM-3",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "An AI Impact Assessment is completed and approved before any high-risk deployment.",
+  "reference": "ISO 42001 Cl.6.1.4; MeitY Guidelines",
+  "evidence": "Completed AIA/DPIA records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "RM-4",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "No consequential decision (admission, grade, progression, discipline) is fully automated; documented human review exists.",
+  "reference": "MeitY human-centricity Sutra; OECD 1.5, 1.2",
+  "evidence": "Workflow showing human checkpoint",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "RM-5",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "Identified AI risks have treatment plans tracked to closure.",
+  "reference": "ISO 42001 Cl.6.1.3, 10.1",
+  "evidence": "Risk register with actions",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "RM-6",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "Risk re-assessment is triggered by model updates, vendor changes or incidents.",
+  "reference": "ISO 42001 Cl.8.1; NIST RMF (Manage)",
+  "evidence": "Change-triggered review records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "DG-1",
+  "module_id": "M3",
+  "qtype": "Gate",
+  "text": "Notice and lawful basis: itemized consent notices (or legitimate-use grounds) exist for all personal-data processing by AI systems.",
+  "reference": "DPDP Act §§5–7; DPDP Rules 2025 (notice standards)",
+  "evidence": "Consent notices, consent-manager records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-2",
+  "module_id": "M3",
+  "qtype": "Gate",
+  "text": "Verifiable parental/guardian consent for students under 18; no behavioural tracking or targeted advertising toward minors beyond permitted educational/safety purposes.",
+  "reference": "DPDP Act §9; DPDP Rules 2025 (children's data, education exemptions)",
+  "evidence": "Consent workflow, tracking config",
+  "applies_to": "If minors enrolled (Profiling Q6)",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-3",
+  "module_id": "M3",
+  "qtype": "Gate",
+  "text": "Breach response capability: detect, notify Data Protection Board and affected data principals within prescribed timelines.",
+  "reference": "DPDP Act §8(6); DPDP Rules 2025 (72-hour reporting)",
+  "evidence": "Breach response SOP, drill records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-4",
+  "module_id": "M3",
+  "qtype": "Gate",
+  "text": "Data-principal rights honoured: access, correction, erasure and grievance mechanism with published contact.",
+  "reference": "DPDP Act §§11–13",
+  "evidence": "Rights-request SOP, grievance log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-5",
+  "module_id": "M3",
+  "qtype": "Maturity",
+  "text": "Purpose limitation and data minimization applied to student data used for AI training/inference; retention & erasure schedules implemented.",
+  "reference": "DPDP §§5–6, 8(7); Rules 2025 retention/erasure",
+  "evidence": "Data-flow maps, retention schedule",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-6",
+  "module_id": "M3",
+  "qtype": "Maturity",
+  "text": "Significant Data Fiduciary readiness: DPIA, annual audit, DPO in India (if institution likely qualifies by scale/sensitivity).",
+  "reference": "DPDP Act §10; Rules 2025",
+  "evidence": "DPIA, audit reports, DPO appointment",
+  "applies_to": "Large institutions (Profiling Q3)",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "DG-7",
+  "module_id": "M3",
+  "qtype": "Maturity",
+  "text": "Sensitive data entering third-party/cloud AI tools is controlled: on-prem/private options considered, contractual safeguards in place.",
+  "reference": "DPDP §8(2); ISO 42001 data controls",
+  "evidence": "Contracts, architecture review",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "FE-1",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "High-risk models are tested for bias across India-relevant dimensions: caste, gender, language, region, socio-economic status, disability.",
+  "reference": "MeitY Sutra 4 (fairness/equity); OECD 1.2; ISO 42001 Annex A",
+  "evidence": "Bias test reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "FE-2",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "AI-facing interfaces meet accessibility norms for persons with disabilities.",
+  "reference": "RPwD Act 2016; GIGW 3.0 / WCAG 2.1",
+  "evidence": "Accessibility audit",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/15939",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RPwD Act",
+    "url": "https://www.indiacode.nic.in/handle/123456789/15939"
+   },
+   {
+    "label": "WCAG",
+    "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+   }
+  ]
+ },
+ {
+  "qid": "FE-3",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "Multilingual support and digital-divide mitigation ensure equitable access to AI tools across student groups.",
+  "reference": "NEP 2020; MeitY inclusion Sutra",
+  "evidence": "Language coverage, access statistics",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning; Student Support",
+  "weight": 2,
+  "source_url": "https://www.education.gov.in/nep/about-nep",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "FE-4",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "Fairness metrics are defined and monitored after deployment, with thresholds triggering review.",
+  "reference": "NIST AI RMF (Measure); ISO 42001",
+  "evidence": "Monitoring dashboards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "FE-5",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "Procurement requires vendors to document bias testing and training-data provenance.",
+  "reference": "OECD 1.2; ISO 42001 Annex A supplier controls",
+  "evidence": "RFP clauses, vendor declarations",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://oecd.ai/en/ai-principles",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "TR-1",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Students and applicants are informed wherever AI materially influences a student-facing process.",
+  "reference": "MeitY Sutra 5 (transparency); OECD 1.3",
+  "evidence": "Public AI-use disclosure page",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "TR-2",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Institution-wide GenAI disclosure norms exist for staff and students (syllabus statements, assignment/thesis declarations).",
+  "reference": "UGC AI-disclosure position; UNESCO GenAI guidance",
+  "evidence": "Syllabus templates, declaration forms",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning; Research",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   },
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   }
+  ]
+ },
+ {
+  "qid": "TR-3",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Model documentation (model cards / system fact sheets) is maintained for each deployed AI system.",
+  "reference": "ISO 42001 Cl.7.5; NIST RMF (Map)",
+  "evidence": "Model cards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.7; A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "TR-4",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Individuals affected by AI-assisted decisions can obtain an explanation and appeal to a human authority.",
+  "reference": "MeitY Sutra 6 (accountability); OECD 1.3",
+  "evidence": "Appeal procedure, case log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "TR-5",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Each AI system has a named accountable official published internally.",
+  "reference": "ISO 42001 Cl.5.3",
+  "evidence": "System register with owners",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SS-1",
+  "module_id": "M6",
+  "qtype": "Maturity",
+  "text": "AI systems are covered by the information-security programme (access control, logging, patching) and CERT-In incident-reporting readiness.",
+  "reference": "IT Act 2000; CERT-In Directions 2022; ISO 42001/27001 controls",
+  "evidence": "Security policy scope, CERT-In SOP",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/content/information-technology-act-2000",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IT Act",
+    "url": "https://www.meity.gov.in/content/information-technology-act-2000"
+   },
+   {
+    "label": "CERT-In",
+    "url": "https://www.cert-in.org.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SS-2",
+  "module_id": "M6",
+  "qtype": "Maturity",
+  "text": "Robustness testing covers misuse and adversarial scenarios, incl. prompt injection/jailbreaking for GenAI deployments.",
+  "reference": "MeitY Sutra 7 (safety); NIST RMF (Measure)",
+  "evidence": "Test reports, red-team notes",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "SS-3",
+  "module_id": "M6",
+  "qtype": "Maturity",
+  "text": "Incident-response plan covers AI failure/misuse with rollback or kill-switch for high-risk systems.",
+  "reference": "ISO 42001 Cl.8; MeitY safety Sutra",
+  "evidence": "IR plan, rollback procedure",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SS-4",
+  "module_id": "M6",
+  "qtype": "Maturity",
+  "text": "Business continuity addresses outage of AI-dependent processes (admissions portals, LMS AI, proctoring).",
+  "reference": "ISO 22301 alignment; ISO 42001 Cl.8",
+  "evidence": "BCP annex",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/75106.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 22301",
+    "url": "https://www.iso.org/standard/75106.html"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SS-5",
+  "module_id": "M6",
+  "qtype": "Maturity",
+  "text": "Environmental impact considered: efficient/lightweight models preferred where fit-for-purpose.",
+  "reference": "MeitY sustainability note; OECD 1.4",
+  "evidence": "Model-selection rationale",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "AI-1",
+  "module_id": "M7",
+  "qtype": "Gate",
+  "text": "UGC Plagiarism Regulations 2018 implemented: similarity thresholds, Departmental & Institutional Academic Integrity Panels, penalties.",
+  "reference": "UGC (Promotion of Academic Integrity) Regulations 2018",
+  "evidence": "IAIP/DAIP constitution, policy",
+  "applies_to": "UGC-regulated HEIs",
+  "focus_areas": "Research; Teaching & Learning",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "AI-2",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "Institutional policy defines permitted AI use in coursework and assessment, communicated to all students each term.",
+  "reference": "UGC academic-integrity framework; UNESCO GenAI guidance",
+  "evidence": "Policy, student communication",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   },
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   }
+  ]
+ },
+ {
+  "qid": "AI-3",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "AI-content disclosure required in theses/dissertations; detection scores treated as signals requiring human adjudication, not sole proof.",
+  "reference": "UGC position on AI in PhD theses; DrillBit AI-indicator practice",
+  "evidence": "Thesis declaration form, adjudication SOP",
+  "applies_to": "Research-intensive (Profiling Q4)",
+  "focus_areas": "Research",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "AI-4",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "Assessment design is being adapted for the GenAI era (vivas, process-based assessment, in-class components).",
+  "reference": "UNESCO GenAI guidance; NEP 2020 assessment reform",
+  "evidence": "Revised assessment schemes",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning",
+  "weight": 2,
+  "source_url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   },
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   }
+  ]
+ },
+ {
+  "qid": "AI-5",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "Faculty use of AI in grading/feedback is governed: human retains final authority; students informed.",
+  "reference": "MeitY human-centricity; OECD 1.5, 1.2",
+  "evidence": "Faculty guidelines",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "CB-1",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Structured AI-literacy programme for faculty and staff with completion tracking.",
+  "reference": "OECD 2.4; MeitY capacity pillar; NEP 2020",
+  "evidence": "Training curriculum, completion data",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://oecd.ai/en/ai-principles",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   }
+  ]
+ },
+ {
+  "qid": "CB-2",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Student orientation covers responsible AI use, integrity norms and data rights.",
+  "reference": "UNESCO GenAI guidance; DPDP awareness",
+  "evidence": "Orientation material",
+  "applies_to": "All",
+  "focus_areas": "Teaching & Learning; Student Support",
+  "weight": 2,
+  "source_url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "CB-3",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Leadership and governance-body members trained on AI risk and governance duties.",
+  "reference": "ISO 42001 Cl.7.2–7.3",
+  "evidence": "Training records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "CB-4",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Safe experimentation channels exist (sandboxes, pilot frameworks, communities of practice).",
+  "reference": "MeitY innovation-enablement Sutra",
+  "evidence": "Sandbox policy, pilot register",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "CB-5",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Staff and students can raise AI-related concerns without reprisal via a known channel.",
+  "reference": "ISO 42001 Cl.7.4; OECD accountability",
+  "evidence": "Reporting channel, case handling",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "OP-1",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "Complete AI-system inventory maintained, including discovery of unsanctioned ('shadow') AI tools.",
+  "reference": "ISO 42001 Cl.7.5, 8.1",
+  "evidence": "Inventory, discovery process",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "OP-2",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "Procurement due diligence: vendor AI-governance posture, data-processing terms per DPDP §8(2), security review before purchase.",
+  "reference": "DPDP §8(2); ISO 42001 supplier controls",
+  "evidence": "DD checklist, contract clauses",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "OP-3",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "EdTech/AI contracts define data-use limits, IP ownership, liability, audit rights and exit/data-return obligations.",
+  "reference": "DPDP §8; Copyright Act 1957 considerations",
+  "evidence": "Contract templates",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "OP-4",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "Change control: model/version updates in production require testing and approval.",
+  "reference": "ISO 42001 Cl.8; NIST RMF (Manage)",
+  "evidence": "Change records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "OP-5",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "Decommissioning process erases/returns personal data per DPDP retention and erasure rules.",
+  "reference": "DPDP §8(7); Rules 2025 erasure timelines",
+  "evidence": "Decommissioning SOP",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "MA-1",
+  "module_id": "M10",
+  "qtype": "Maturity",
+  "text": "AI-governance KPIs defined and reported to leadership on a set cadence.",
+  "reference": "ISO 42001 Cl.9.1",
+  "evidence": "KPI dashboard, review minutes",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "MA-2",
+  "module_id": "M10",
+  "qtype": "Maturity",
+  "text": "Internal audit programme periodically covers AI systems and this framework's controls.",
+  "reference": "ISO 42001 Cl.9.2",
+  "evidence": "Audit plan and reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "MA-3",
+  "module_id": "M10",
+  "qtype": "Maturity",
+  "text": "Management review of the AI management system with corrective actions tracked to closure.",
+  "reference": "ISO 42001 Cl.9.3, 10.1–10.2",
+  "evidence": "Review minutes, CAPA log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "MA-4",
+  "module_id": "M10",
+  "qtype": "Maturity",
+  "text": "Feedback loops capture student/faculty grievances and experience with AI systems.",
+  "reference": "MeitY grievance emphasis; OECD 1.3",
+  "evidence": "Feedback register",
+  "applies_to": "All",
+  "focus_areas": "Student Support",
+  "weight": 1,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "MA-5",
+  "module_id": "M10",
+  "qtype": "Maturity",
+  "text": "Re-assessment on a defined cadence; scores compared over time to show progression.",
+  "reference": "ISO 42001 Cl.10 continual improvement",
+  "evidence": "Prior assessment reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ }
+]

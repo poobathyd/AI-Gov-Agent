@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: aigov_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU passthrough (uncomment if you have a compatible NVIDIA GPU and want acceleration)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
+  chromadb:
+    image: chromadb/chroma
+    container_name: aigov_chromadb
+    ports:
+      - "8100:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    restart: unless-stopped
+
+  # Optional Postgres database (using SQLite by default in .env.example)
+  # postgres:
+  #   image: postgres:16
+  #   container_name: aigov_postgres
+  #   environment:
+  #     POSTGRES_USER: aigov
+  #     POSTGRES_PASSWORD: aigovpassword
+  #     POSTGRES_DB: aigov_db
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  ollama_data:
+  chroma_data:
+  # postgres_data:

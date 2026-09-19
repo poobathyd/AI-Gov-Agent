@@ -1,0 +1,629 @@
+[
+ {
+  "qid": "SB-01",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Retail credit underwriting and pricing models comply with fair-lending expectations, and adverse credit decisions carry explainable principal reasons.",
+  "reference": "RBI fair-practices; EU AI Act Annex III 5(b)",
+  "evidence": "Fair-lending review, adverse-action templates",
+  "applies_to": "Sub:Bank",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "SB-02",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Models used for regulatory capital, ECL / provisioning or IRB are independently validated and documented to supervisory standards.",
+  "reference": "RBI; Basel; SR 11-7",
+  "evidence": "Validation reports for regulatory models",
+  "applies_to": "Sub:Bank",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "Basel (BCBS)",
+    "url": "https://www.bis.org/bcbs/"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "SB-03",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "AML / transaction-monitoring and fraud AI is tuned to manage false positives, with alerts reviewed by qualified staff.",
+  "reference": "PMLA; RBI KYC/AML directions",
+  "evidence": "Model tuning records, alert-review QA",
+  "applies_to": "Sub:Bank",
+  "focus_areas": "Fraud & AML",
+  "weight": 2,
+  "source_url": "https://www.indiacode.nic.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "India Code",
+    "url": "https://www.indiacode.nic.in/"
+   },
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SB-04",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Core-banking / customer data used in AI is stored and processed in line with RBI data-storage and localisation requirements.",
+  "reference": "RBI storage of payment/customer data directions",
+  "evidence": "Data-residency architecture, audit",
+  "applies_to": "Sub:Bank",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SB-05",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "Customer-facing banking chatbots / GenAI disclose AI use and are restricted from giving unauthorised financial advice.",
+  "reference": "RBI conduct; RBI Sutra 2",
+  "evidence": "Chatbot guardrails, disclosure",
+  "applies_to": "Sub:Bank",
+  "focus_areas": "Customer Service",
+  "weight": 1,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SL-01",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Gate",
+  "text": "For AI-driven digital loans, a Key Fact Statement (KFS) with the all-inclusive Annual Percentage Rate is disclosed to the borrower before execution.",
+  "reference": "RBI (Digital Lending) Directions, 2025",
+  "evidence": "KFS template, sample loan journeys",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "RBI Digital Lending",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "SL-02",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Gate",
+  "text": "No automatic increase in credit limit is applied without the explicit prior consent of the borrower.",
+  "reference": "RBI (Digital Lending) Directions, 2025",
+  "evidence": "Consent logs, product configuration",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "RBI Digital Lending",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "SL-03",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Alternative-data credit models are tested for bias and proxy discrimination, with particular attention to thin-file and new-to-credit borrowers.",
+  "reference": "RBI Sutra 4; EU AI Act; fair-lending",
+  "evidence": "Bias test reports for alt-data models",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "SL-04",
+  "sector": "Finance",
+  "module_id": "F9",
+  "qtype": "Maturity",
+  "text": "Lending Service Providers and third-party model providers are subject to due diligence and ongoing oversight.",
+  "reference": "RBI (Digital Lending) Directions, 2025 (LSP)",
+  "evidence": "LSP due-diligence records, oversight reports",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 2,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "RBI Digital Lending",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "SL-05",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Data collected via the lending app is need-based and consented; excessive device-permission or contact scraping is prohibited.",
+  "reference": "RBI (Digital Lending) Directions, 2025; DPDP",
+  "evidence": "App-permission review, data-collection policy",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 2,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "RBI Digital Lending",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SL-06",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "A cooling-off / look-up period and an accessible grievance mechanism are provided for digital loans, and AI is not used to enable harassment in collections.",
+  "reference": "RBI (Digital Lending) Directions, 2025",
+  "evidence": "Cooling-off config, grievance & collections policy",
+  "applies_to": "Sub:NBFC/Fintech lending",
+  "focus_areas": "Credit & Lending",
+  "weight": 1,
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "RBI Digital Lending",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/GUIDELINESDIGITALLENDINGD5C35A71D8124A0E92AEB940A7D25BB3.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "SP-01",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Gate",
+  "text": "Payment-system data used by AI is stored only in India in line with the RBI storage-of-payment-system-data directive.",
+  "reference": "RBI Storage of Payment System Data (2018)",
+  "evidence": "Data-localisation audit, system architecture",
+  "applies_to": "Sub:Payments",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SP-02",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Real-time fraud-detection AI is monitored for the balance of false positives / negatives and its impact on genuine customer transactions.",
+  "reference": "RBI fraud-risk management; ISO 42001 Cl.9",
+  "evidence": "Fraud-model performance monitoring",
+  "applies_to": "Sub:Payments",
+  "focus_areas": "Fraud & AML",
+  "weight": 3,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SP-03",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Customers have a fast dispute / redress route for transactions blocked or flagged by AI.",
+  "reference": "RBI customer-protection framework",
+  "evidence": "Dispute SOP, turnaround metrics",
+  "applies_to": "Sub:Payments",
+  "focus_areas": "Customer Service",
+  "weight": 2,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SP-04",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Transaction-risk scoring models and thresholds are validated and governed under model risk management.",
+  "reference": "SR 11-7; RBI FREE-AI",
+  "evidence": "Model validation, threshold governance",
+  "applies_to": "Sub:Payments",
+  "focus_areas": "Fraud & AML",
+  "weight": 2,
+  "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   },
+   {
+    "label": "RBI FREE-AI",
+    "url": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+   }
+  ]
+ },
+ {
+  "qid": "SP-05",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Resilience and fallback are ensured for AI in the payment-authorisation path so failures do not deny legitimate transactions at scale.",
+  "reference": "RBI Sutra 7; ISO 22301",
+  "evidence": "Resilience testing, fallback design",
+  "applies_to": "Sub:Payments",
+  "focus_areas": "Operations",
+  "weight": 2,
+  "source_url": "https://www.rbi.org.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "RBI",
+    "url": "https://www.rbi.org.in/"
+   },
+   {
+    "label": "ISO 22301",
+    "url": "https://www.iso.org/standard/75106.html"
+   }
+  ]
+ },
+ {
+  "qid": "SM-01",
+  "sector": "Finance",
+  "module_id": "F7",
+  "qtype": "Gate",
+  "text": "Algorithmic trading strategies are approved by the exchange and appropriately tagged in line with SEBI's algorithmic-trading framework.",
+  "reference": "SEBI algorithmic-trading framework",
+  "evidence": "Exchange approvals, algo-tagging records",
+  "applies_to": "Sub:Markets",
+  "focus_areas": "Advisory & Trading",
+  "weight": 3,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SM-02",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Trading / execution algorithms are back-tested and risk-controlled with pre-trade limits and a kill-switch.",
+  "reference": "SEBI; SR 11-7",
+  "evidence": "Backtests, risk-control config, kill-switch tests",
+  "applies_to": "Sub:Markets",
+  "focus_areas": "Advisory & Trading",
+  "weight": 3,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "SM-03",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Robo-advisory provides suitability assessment and disclosures consistent with SEBI Investment Adviser regulations.",
+  "reference": "SEBI (Investment Advisers) Regulations",
+  "evidence": "Suitability logic, IA disclosures",
+  "applies_to": "Sub:Markets",
+  "focus_areas": "Advisory & Trading",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SM-04",
+  "sector": "Finance",
+  "module_id": "F5",
+  "qtype": "Maturity",
+  "text": "AI-generated research or recommendations disclose the AI's role and include controls against market manipulation and misleading claims.",
+  "reference": "SEBI conduct; SEBI AI/ML 2025",
+  "evidence": "Disclosure policy, supervision records",
+  "applies_to": "Sub:Markets",
+  "focus_areas": "Advisory & Trading",
+  "weight": 2,
+  "source_url": "https://www.sebi.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "SEBI",
+    "url": "https://www.sebi.gov.in/"
+   },
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   }
+  ]
+ },
+ {
+  "qid": "SM-05",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Concentration and herding risk arising from similar AI/algorithmic strategies is assessed.",
+  "reference": "SEBI AI/ML Consultation 2025",
+  "evidence": "Systemic-risk assessment",
+  "applies_to": "Sub:Markets",
+  "focus_areas": "Advisory & Trading",
+  "weight": 1,
+  "source_url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "SEBI AI/ML",
+    "url": "https://www.sebi.gov.in/reports-and-statistics/reports/jun-2025/consultation-paper-on-guidelines-for-responsible-usage-of-ai-ml-in-indian-securities-markets_94687.html"
+   }
+  ]
+ },
+ {
+  "qid": "SI-01",
+  "sector": "Finance",
+  "module_id": "F4",
+  "qtype": "Maturity",
+  "text": "Underwriting and pricing AI for life / health insurance is tested for unfair discrimination, and rating factors are actuarially justified and permissible.",
+  "reference": "IRDAI; EU AI Act (insurance high-risk)",
+  "evidence": "Discrimination testing, rating-factor justification",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://irdai.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "SI-02",
+  "sector": "Finance",
+  "module_id": "F6",
+  "qtype": "Maturity",
+  "text": "Claims-decisioning AI routes repudiations / rejections to human review with clear reasons communicated to the policyholder.",
+  "reference": "IRDAI Protection of Policyholders' Interests",
+  "evidence": "Claims workflow, repudiation reason templates",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://irdai.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8; A.9",
+  "sources": [
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SI-03",
+  "sector": "Finance",
+  "module_id": "F8",
+  "qtype": "Maturity",
+  "text": "Fraud-detection AI in claims is tuned so genuine claims are not unfairly flagged, with an appeal path for affected policyholders.",
+  "reference": "IRDAI; ISO 42001 Cl.9",
+  "evidence": "Fraud-model tuning, appeal process",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "Fraud & AML",
+  "weight": 2,
+  "source_url": "https://irdai.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SI-04",
+  "sector": "Finance",
+  "module_id": "F2",
+  "qtype": "Maturity",
+  "text": "Actuarial and pricing models are independently validated and documented.",
+  "reference": "IRDAI; actuarial standards; SR 11-7",
+  "evidence": "Actuarial model validation",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://irdai.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   },
+   {
+    "label": "SR 11-7",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm"
+   }
+  ]
+ },
+ {
+  "qid": "SI-05",
+  "sector": "Finance",
+  "module_id": "F3",
+  "qtype": "Maturity",
+  "text": "Personal data used by insurance AI, including health data, is processed under a DPDP lawful basis with purpose limitation and security safeguards.",
+  "reference": "DPDP Act (lawful basis, purpose limitation, security); IRDAI (sector overlay)",
+  "evidence": "Consent records, data-protection controls",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SI-06",
+  "sector": "Finance",
+  "module_id": "F10",
+  "qtype": "Maturity",
+  "text": "AI systems are subject to pre- and post-deployment audit aligned with IRDAI's emerging AI-governance expectations.",
+  "reference": "IRDAI AI working group (2026)",
+  "evidence": "AI audit framework, audit reports",
+  "applies_to": "Sub:Insurance",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://irdai.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   }
+  ]
+ }
+]

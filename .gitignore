@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+backend/venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Local databases and vector stores
+*.db
+*.sqlite
+*.sqlite3
+aigov.db
+backend/aigov.db
+chroma_data/
+backend/chroma_data/
+
+# Uploads & temporary artifacts
+backend/uploads/
+uploads/
+backend/sent_reports/
+sent_reports/
+
+# Environment files
+.env
+backend/.env
+.env.local
+.env.*.local
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

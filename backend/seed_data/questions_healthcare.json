@@ -1,0 +1,1352 @@
+[
+ {
+  "qid": "H-GL-1",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "A formal clinical-AI governance body exists with a charter and cross-functional membership (clinical, IT, legal/compliance, data protection, patient/ethics representation) that meets regularly.",
+  "reference": "ISO 42001 Cl.5.1, 5.3; MeitY: accountability",
+  "evidence": "Committee charter, minutes, membership list",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-GL-2",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "A top-management-approved AI policy defines permitted and prohibited AI uses across clinical and administrative functions, with scope and a review cycle.",
+  "reference": "ISO 42001 Cl.5.2",
+  "evidence": "Signed AI policy, approval record",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-GL-3",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "Accountable owners are named for every deployed AI system; a Data Protection Officer / privacy lead is designated where required.",
+  "reference": "ISO 42001 Cl.5.3; DPDP Rules 2025 (SDF DPO)",
+  "evidence": "RACI matrix, appointment letters",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-GL-4",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "AI objectives are documented and aligned with the institution's clinical-governance and patient-safety strategy.",
+  "reference": "ISO 42001 Cl.6.2",
+  "evidence": "Strategy document, AI roadmap",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-GL-5",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "An ethics committee / institutional review pathway assesses clinical AI before deployment and for research use.",
+  "reference": "ICMR Ethical Guidelines for AI in Healthcare",
+  "evidence": "Ethics review SOP, approval records",
+  "applies_to": "All",
+  "focus_areas": "Clinical care; Research",
+  "weight": 2,
+  "source_url": "https://www.icmr.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ICMR",
+    "url": "https://www.icmr.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "H-GL-6",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "Dedicated budget and staffing exist for AI-governance activities.",
+  "reference": "ISO 42001 Cl.7.1",
+  "evidence": "Budget line, staffing plan",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-1",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "A maintained inventory lists all AI use cases (clinical, diagnostic, operational) with a risk classification (high/medium/low).",
+  "reference": "ISO 42001 Cl.8; NIST AI RMF (Map)",
+  "evidence": "AI register with risk ratings",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-2",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "A documented risk methodology defines high-risk clinical categories (diagnosis, triage, dosing, imaging interpretation, patient-deterioration prediction).",
+  "reference": "ISO 23894; EU AI Act high-risk (healthcare)",
+  "evidence": "Risk methodology document",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/77304.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 23894",
+    "url": "https://www.iso.org/standard/77304.html"
+   },
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-3",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "An AI impact assessment is completed and approved before any high-risk clinical deployment.",
+  "reference": "ISO 42001 Cl.6.1.4; MeitY Guidelines",
+  "evidence": "Completed AIA/DPIA records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-4",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "No consequential clinical decision (diagnosis, treatment, discharge, triage priority) is fully automated; a documented human review point exists.",
+  "reference": "MeitY human-centricity; OECD 1.5, 1.2",
+  "evidence": "Workflow showing clinician checkpoint",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-5",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "Identified AI risks have treatment plans tracked to closure.",
+  "reference": "ISO 42001 Cl.6.1.3, 10.1",
+  "evidence": "Risk register with actions",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-RM-6",
+  "sector": "Healthcare",
+  "module_id": "H2",
+  "qtype": "Maturity",
+  "text": "Risk re-assessment is triggered by model updates, vendor changes, new clinical indications or incidents.",
+  "reference": "ISO 42001 Cl.8.1; NIST RMF (Manage)",
+  "evidence": "Change-triggered review records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-1",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Gate",
+  "text": "Notice and lawful basis: itemized consent notices exist for all patient personal-data processing by AI systems; health data is processed only for specific, lawful, purpose-bound reasons.",
+  "reference": "DPDP Act §§5–7; DPDP Rules 2025 (notice standards)",
+  "evidence": "Consent notices, consent-manager records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-2",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Gate",
+  "text": "Verifiable parental/guardian consent is obtained for patients under 18; no non-clinical profiling or targeted advertising toward minors.",
+  "reference": "DPDP Act §9; DPDP Rules 2025 (children's data)",
+  "evidence": "Consent workflow, tracking configuration",
+  "applies_to": "Paediatric patients only",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-3",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Gate",
+  "text": "Breach response capability exists: detect, and notify the Data Protection Board and affected patients within prescribed timelines.",
+  "reference": "DPDP Act §8(6); DPDP Rules 2025 (reporting timelines)",
+  "evidence": "Breach response SOP, drill records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-4",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Gate",
+  "text": "Data-principal rights are honoured: access, correction, erasure and a grievance mechanism with a published contact.",
+  "reference": "DPDP Act §§11–13",
+  "evidence": "Rights-request SOP, grievance log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-5",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Purpose limitation and data minimization are applied to patient data used for AI training/inference; retention and erasure schedules are implemented.",
+  "reference": "DPDP §§5–6, 8(7); Rules 2025 retention/erasure",
+  "evidence": "Data-flow maps, retention schedule",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-6",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Significant Data Fiduciary readiness: DPIA, annual audit and a DPO in India where the provider qualifies by scale/sensitivity of health data.",
+  "reference": "DPDP Act §10; Rules 2025",
+  "evidence": "DPIA, audit reports, DPO appointment",
+  "applies_to": "Large providers only",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-DG-7",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Patient data entering third-party/cloud AI tools is controlled: de-identification, on-prem/private options considered, and contractual safeguards in place.",
+  "reference": "DPDP §8(2); ISO 42001 data controls",
+  "evidence": "Contracts, architecture review, de-identification method",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-1",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Each software tool is classified as SaMD or SiMD and current CDSCO/state licence status is checked against applicable medical-device rules before clinical use.",
+  "reference": "Medical Device Rules 2017 / CDSCO (check current SaMD classification and licence status; 2025 software guidance was draft)",
+  "evidence": "Classification record, device licence",
+  "applies_to": "SaMD/AI-ML clinical tool in use only",
+  "focus_areas": "Clinical care; Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO (2025 software guidance was draft)",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-2",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "An Algorithm Change Protocol (ACP) is documented for AI/ML tools, pre-specifying how models may change and how updates are controlled.",
+  "reference": "CDSCO 2025 (ACP); FDA PCCP overlay",
+  "evidence": "ACP document, change log",
+  "applies_to": "SaMD/AI-ML clinical tool in use only",
+  "focus_areas": "Clinical care; Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-3",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "All model updates are validated before they affect clinical output.",
+  "reference": "CDSCO 2025; ISO 42001 Cl.8",
+  "evidence": "Validation gate records",
+  "applies_to": "All",
+  "focus_areas": "Clinical care; Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-4",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Material algorithm changes are communicated to the regulator post-deployment as required.",
+  "reference": "CDSCO 2025 (post-deployment communication)",
+  "evidence": "Regulator notifications",
+  "applies_to": "SaMD/AI-ML clinical tool in use only",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-5",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Clinical validation evidence (performance against the stated intended use and target population) is maintained for each AI clinical tool.",
+  "reference": "CDSCO 2025; clinical evaluation",
+  "evidence": "Clinical evaluation report",
+  "applies_to": "All",
+  "focus_areas": "Clinical care; Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-6",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Labelling / instructions for use state that the tool uses AI, its inputs and outputs, performance measures and known sources of bias.",
+  "reference": "US FDA Jan-2025 draft guidance; EU AI Act transparency (overlay — applies if offering into the US/EU)",
+  "evidence": "Labelling, IFU, model fact sheet",
+  "applies_to": "US/EU operations",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "EU AI Act",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"
+   }
+  ]
+ },
+ {
+  "qid": "H-MD-7",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Post-market surveillance monitors real-world performance and detects degradation over time.",
+  "reference": "TPLC; CDSCO 2025",
+  "evidence": "Surveillance plan, monitoring dashboards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-1",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "The clinician retains the final decision on AI-assisted diagnosis and treatment; the AI assists rather than decides (human-in-the-loop).",
+  "reference": "ABDM CDSS model; MeitY human-centricity",
+  "evidence": "Clinical workflow, UI design showing advisory role",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://abdm.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ABDM",
+    "url": "https://abdm.gov.in/"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-2",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "Clinician overrides of AI recommendations are logged and periodically reviewed to inform model improvement and safety.",
+  "reference": "ISO 42001 Cl.9; human oversight",
+  "evidence": "Override logs, review notes",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-3",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "Fail-safe behaviour is defined for when the AI is unavailable, low-confidence, or out of its validated operating range (safe fallback to standard care).",
+  "reference": "ISO 42001 Cl.8; MeitY safety",
+  "evidence": "Fallback SOP, confidence-threshold config",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-4",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "Robustness testing covers edge cases and adversarial inputs; for GenAI clinical uses, hallucination and unsafe-output controls are in place.",
+  "reference": "NIST RMF (Measure); MeitY safety",
+  "evidence": "Test reports, guardrail configuration",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-5",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "AI systems meet ABDM data and interoperability standards where the provider participates in the digital-health ecosystem.",
+  "reference": "ABDM / NHA standards",
+  "evidence": "Interoperability conformance records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://abdm.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ABDM",
+    "url": "https://abdm.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "H-CS-6",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "Patient-safety incident reporting explicitly covers AI-related adverse events and near-misses.",
+  "reference": "Clinical governance; MeitY safety",
+  "evidence": "Incident taxonomy incl. AI, reports",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 1,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-FE-1",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "High-risk clinical models are tested for bias across India-relevant dimensions (sex, age, region, socio-economic status, ethnicity/skin tone where relevant).",
+  "reference": "MeitY Sutra 4; OECD 1.2; ISO 42001 Annex A",
+  "evidence": "Bias/subgroup performance reports",
+  "applies_to": "All",
+  "focus_areas": "Clinical care; Diagnostics",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-FE-2",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Training and validation data are assessed for representativeness of the provider's actual patient population.",
+  "reference": "ISO 42001 Annex A; OECD 1.2",
+  "evidence": "Data representativeness analysis",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "H-FE-3",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Patient-facing AI interfaces meet accessibility norms for persons with disabilities.",
+  "reference": "RPwD Act 2016; WCAG 2.1",
+  "evidence": "Accessibility audit",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/15939",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RPwD Act",
+    "url": "https://www.indiacode.nic.in/handle/123456789/15939"
+   },
+   {
+    "label": "WCAG",
+    "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+   }
+  ]
+ },
+ {
+  "qid": "H-FE-4",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Fairness metrics are defined and monitored after deployment, with thresholds that trigger review.",
+  "reference": "NIST AI RMF (Measure); ISO 42001",
+  "evidence": "Monitoring dashboards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-FE-5",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Procurement requires vendors to document bias testing and training-data provenance for clinical models.",
+  "reference": "OECD 1.2; ISO 42001 supplier controls",
+  "evidence": "RFP clauses, vendor declarations",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://oecd.ai/en/ai-principles",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-TR-1",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Patients are informed wherever AI materially influences their diagnosis, triage or care.",
+  "reference": "MeitY Sutra 5; OECD 1.3",
+  "evidence": "Patient information notice, consent flow",
+  "applies_to": "All",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "H-TR-2",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Model documentation (model cards / system fact sheets) is maintained for each deployed AI system.",
+  "reference": "ISO 42001 Cl.7.5; NIST RMF (Map)",
+  "evidence": "Model cards",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.7; A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "H-TR-3",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Individuals affected by AI-assisted decisions can obtain an explanation and appeal to a human clinician/authority.",
+  "reference": "MeitY Sutra 6; OECD 1.3",
+  "evidence": "Appeal procedure, case log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "H-TR-4",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Each AI system has a named accountable official published internally.",
+  "reference": "ISO 42001 Cl.5.3",
+  "evidence": "System register with owners",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-TR-5",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "GenAI outputs used in care (e.g., ambient clinical documentation, discharge summaries) are reviewed by a clinician before use and disclosed as AI-generated.",
+  "reference": "MeitY transparency; UNESCO GenAI guidance",
+  "evidence": "Review workflow, disclosure statement",
+  "applies_to": "All",
+  "focus_areas": "Clinical care; Administrative",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-1",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "AI systems are covered by the information-security programme (access control, logging, patching) with CERT-In incident-reporting readiness.",
+  "reference": "IT Act 2000; CERT-In Directions 2022; ISO 27001",
+  "evidence": "Security policy scope, CERT-In SOP",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/content/information-technology-act-2000",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IT Act",
+    "url": "https://www.meity.gov.in/content/information-technology-act-2000"
+   },
+   {
+    "label": "CERT-In",
+    "url": "https://www.cert-in.org.in/"
+   },
+   {
+    "label": "ISO 27001",
+    "url": "https://www.iso.org/standard/27001"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-2",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "Access control and audit logging are enforced on AI models and patient data, with logs reviewed.",
+  "reference": "ISO 27001 A.8; DPDP §8(5)",
+  "evidence": "Access matrix, log-review records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/27001",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 27001",
+    "url": "https://www.iso.org/standard/27001"
+   },
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-3",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "Models are protected against tampering and adversarial inputs, with model-integrity controls.",
+  "reference": "ISO 42001 Cl.8; NIST RMF (Manage)",
+  "evidence": "Integrity controls, input validation",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-4",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "The incident-response plan covers AI failure/misuse with rollback or kill-switch for high-risk clinical systems.",
+  "reference": "ISO 42001 Cl.8; MeitY safety",
+  "evidence": "IR plan, rollback procedure",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-5",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "Business continuity addresses outage of AI-dependent clinical processes (e.g., imaging triage, EHR AI, decision support).",
+  "reference": "ISO 22301; ISO 42001 Cl.8",
+  "evidence": "BCP annex",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/75106.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "ISO 22301",
+    "url": "https://www.iso.org/standard/75106.html"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-SS-6",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "Training data is handled securely and de-identified wherever the clinical purpose allows.",
+  "reference": "DPDP §8(5); ICMR data governance",
+  "evidence": "De-identification method, access controls",
+  "applies_to": "All",
+  "focus_areas": "Research",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ICMR",
+    "url": "https://www.icmr.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "H-OP-1",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "A complete AI-system inventory is maintained, including discovery of unsanctioned ('shadow') AI tools used in clinical or administrative work.",
+  "reference": "ISO 42001 Cl.7.5, 8.1",
+  "evidence": "Inventory, discovery process",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-OP-2",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "Procurement due diligence covers vendor AI-governance posture, DPDP §8(2) processor terms and a pre-purchase security review.",
+  "reference": "DPDP §8(2); ISO 42001 supplier controls",
+  "evidence": "Due-diligence checklist, contract clauses",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-OP-3",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "AI/vendor contracts define data-use limits, liability, audit rights, model-change handling (PCCP-style) and exit/data-return obligations.",
+  "reference": "DPDP §8; ISO 42001 Cl.8",
+  "evidence": "Contract templates",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-OP-4",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "Change control governs model/version updates in production, requiring testing and approval before release.",
+  "reference": "ISO 42001 Cl.8; NIST RMF (Manage)",
+  "evidence": "Change records",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ]
+ },
+ {
+  "qid": "H-OP-5",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "The decommissioning process erases or returns patient data per DPDP retention and erasure rules.",
+  "reference": "DPDP §8(7); Rules 2025 erasure timelines",
+  "evidence": "Decommissioning SOP",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "H-MA-1",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "AI-governance KPIs are defined and reported to leadership on a set cadence.",
+  "reference": "ISO 42001 Cl.9.1",
+  "evidence": "KPI dashboard, review minutes",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MA-2",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "An internal audit programme periodically covers AI systems and this framework's controls.",
+  "reference": "ISO 42001 Cl.9.2",
+  "evidence": "Audit plan and reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MA-3",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "Management review of the AI management system tracks corrective actions to closure.",
+  "reference": "ISO 42001 Cl.9.3, 10.1–10.2",
+  "evidence": "Review minutes, CAPA log",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MA-4",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "Post-market surveillance data (performance drift, adverse events, complaints) feeds model improvement and regulatory reporting.",
+  "reference": "TPLC; CDSCO 2025; ISO 42001 Cl.10",
+  "evidence": "Surveillance reports, CAPA linkage",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "H-MA-5",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "Re-assessment occurs on a defined cadence, with scores compared over time to show progression.",
+  "reference": "ISO 42001 Cl.10 continual improvement",
+  "evidence": "Prior assessment reports",
+  "applies_to": "All",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ }
+]

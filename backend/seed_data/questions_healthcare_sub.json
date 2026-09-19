@@ -1,0 +1,549 @@
+[
+ {
+  "qid": "SH-01",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Clinical AI integrated with the HIS/EHR is validated for the hospital's own patient population and workflows before go-live.",
+  "reference": "CDSCO 2025; ISO 42001 Cl.8; local clinical validation",
+  "evidence": "Site validation report, integration test records",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SH-02",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "Early-warning / patient-deterioration and triage AI has defined clinician escalation protocols and controls against alarm fatigue.",
+  "reference": "Clinical governance; MeitY safety",
+  "evidence": "Escalation SOP, alert-tuning records",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SH-03",
+  "sector": "Healthcare",
+  "module_id": "H1",
+  "qtype": "Maturity",
+  "text": "The hospital's NABH quality framework explicitly references governance of clinical AI / medical-device software.",
+  "reference": "NABH accreditation standards",
+  "evidence": "NABH quality manual referencing AI",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://nabh.co/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "NABH",
+    "url": "https://nabh.co/"
+   }
+  ]
+ },
+ {
+  "qid": "SH-04",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "Connected medical devices and AI systems are network-segmented and secured against unauthorised access on the hospital network.",
+  "reference": "IEC 80001; ISO 27001; CERT-In",
+  "evidence": "Network segmentation design, device security policy",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/72026.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IEC 80001",
+    "url": "https://www.iso.org/standard/72026.html"
+   },
+   {
+    "label": "ISO 27001",
+    "url": "https://www.iso.org/standard/27001"
+   },
+   {
+    "label": "CERT-In",
+    "url": "https://www.cert-in.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SH-05",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "AI-related adverse events and near-misses are captured in hospital incident reporting and reviewed at morbidity & mortality / quality meetings.",
+  "reference": "Clinical governance; ISO 42001 Cl.10",
+  "evidence": "Incident taxonomy incl. AI, M&M minutes",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SH-06",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Consent for AI-assisted care is captured within the hospital admission / procedure consent workflow.",
+  "reference": "DPDP Act §6; clinical consent norms",
+  "evidence": "Admission consent form covering AI",
+  "applies_to": "Sub:Hospital",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SCN-01",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "AI clinical tools used in the clinic are validated for the outpatient use-case and stay within the clinic's scope of practice.",
+  "reference": "Scope-of-practice norms; CDSCO (check current medical-device software status; 2025 guidance was draft)",
+  "evidence": "Tool scope statement, validation evidence",
+  "applies_to": "Sub:Clinic",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO (2025 software guidance was draft)",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "NMC (professional conduct / scope of practice)",
+    "url": "https://www.nmc.org.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SCN-02",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "The clinician retains the decision and a clear referral / escalation path exists when AI flags a high-risk finding beyond the clinic's capability.",
+  "reference": "ABDM CDSS model; MeitY human-centricity",
+  "evidence": "Referral SOP",
+  "applies_to": "Sub:Clinic",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://abdm.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ABDM",
+    "url": "https://abdm.gov.in/"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SCN-03",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Patient consent and privacy for AI features (including scheduling / triage chatbots) are handled per DPDP with data minimisation.",
+  "reference": "DPDP Act §§5–8",
+  "evidence": "Consent flow, privacy notice",
+  "applies_to": "Sub:Clinic",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SCN-04",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Patients are informed when AI is used in diagnosis or triage at the point of care.",
+  "reference": "MeitY Sutra 5; OECD 1.3",
+  "evidence": "Point-of-care disclosure",
+  "applies_to": "Sub:Clinic",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "SCN-05",
+  "sector": "Healthcare",
+  "module_id": "H9",
+  "qtype": "Maturity",
+  "text": "Third-party AI / SaaS tools used by the clinic are vetted for processor terms and data-location before adoption.",
+  "reference": "DPDP §8(2); ISO 42001 Cl.8",
+  "evidence": "Vendor checklist, DPAs",
+  "applies_to": "Sub:Clinic",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SD-01",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "AI diagnostic / computer-aided-detection algorithms are classified as SaMD and current CDSCO risk class and licence status are checked, then validated for the specific assay or imaging modality in use.",
+  "reference": "Medical Device Rules 2017 / CDSCO (check current SaMD classification; 2025 software guidance was draft); IMDRF (guidance)",
+  "evidence": "SaMD classification, device licence, modality validation",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-08-28",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO (2025 software guidance was draft)",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SD-02",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "Analytical and clinical validation is performed on the lab's own equipment and populations before AI-assisted results are reported.",
+  "reference": "CDSCO 2025; NABL / lab accreditation",
+  "evidence": "Method-validation records",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 3,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "NABL",
+    "url": "https://nabl-india.org/"
+   }
+  ]
+ },
+ {
+  "qid": "SD-03",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Maturity",
+  "text": "A qualified pathologist / radiologist signs off on AI-flagged results before release (human-in-the-loop).",
+  "reference": "ABDM CDSS model; professional norms",
+  "evidence": "Sign-off workflow, audit trail",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 3,
+  "source_url": "https://abdm.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "ABDM",
+    "url": "https://abdm.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SD-04",
+  "sector": "Healthcare",
+  "module_id": "H10",
+  "qtype": "Maturity",
+  "text": "Ongoing quality control and proficiency testing include AI-assisted results, with drift monitoring per device / scanner.",
+  "reference": "TPLC; NABL QC",
+  "evidence": "QC logs, drift monitoring",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 2,
+  "source_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.9-10",
+  "sources": [
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   },
+   {
+    "label": "NABL",
+    "url": "https://nabl-india.org/"
+   }
+  ]
+ },
+ {
+  "qid": "SD-05",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Diagnostic AI performance is checked for consistency across scanners, stains / reagents and patient demographics.",
+  "reference": "ISO 42001 Annex A; OECD 1.2",
+  "evidence": "Cross-device / subgroup performance reports",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "SD-06",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Diagnostic reports disclose where AI assisted the result and its role and limitations.",
+  "reference": "FDA transparency (overlay); MeitY",
+  "evidence": "Report template with AI disclosure",
+  "applies_to": "Sub:Diagnostic lab",
+  "focus_areas": "Diagnostics",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "ST-01",
+  "sector": "Healthcare",
+  "module_id": "H5",
+  "qtype": "Gate",
+  "text": "AI/ML is used only to assist the registered medical practitioner; it does not independently counsel patients or prescribe medicines.",
+  "reference": "Telemedicine Practice Guidelines 2020 (India)",
+  "evidence": "Platform configuration, clinical protocol",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "Telemedicine Guidelines",
+    "url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "ST-02",
+  "sector": "Healthcare",
+  "module_id": "H4",
+  "qtype": "Maturity",
+  "text": "AI triage / symptom-checker tools are validated, scope-limited, and route to a clinician with defined escalation for red-flag symptoms.",
+  "reference": "Telemedicine Practice Guidelines 2020; CDSCO 2025",
+  "evidence": "Triage validation, escalation rules",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "Clinical care",
+  "weight": 3,
+  "source_url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "Telemedicine Guidelines",
+    "url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf"
+   },
+   {
+    "label": "CDSCO",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/Draft%20guidance%20document%20on%20Medical%20Device%20Software%2021%2010%202025.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "ST-03",
+  "sector": "Healthcare",
+  "module_id": "H7",
+  "qtype": "Maturity",
+  "text": "Patients are clearly told when they are interacting with an AI chatbot versus a human clinician.",
+  "reference": "MeitY transparency; OECD 1.3",
+  "evidence": "Chatbot disclosure UX",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "Customer Service",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "ST-04",
+  "sector": "Healthcare",
+  "module_id": "H3",
+  "qtype": "Maturity",
+  "text": "Consent and privacy for remote consults (including any recording and cross-jurisdiction data flows) are handled per DPDP.",
+  "reference": "DPDP Act; Telemedicine Practice Guidelines 2020",
+  "evidence": "Consent flow, data-flow map",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "Telemedicine Guidelines",
+    "url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "ST-05",
+  "sector": "Healthcare",
+  "module_id": "H6",
+  "qtype": "Maturity",
+  "text": "Triage / conversational AI is tested for bias across languages, regions and access levels, with multilingual support where needed.",
+  "reference": "MeitY Sutra 4; OECD 1.2",
+  "evidence": "Bias & language testing",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "Clinical care",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "ST-06",
+  "sector": "Healthcare",
+  "module_id": "H8",
+  "qtype": "Maturity",
+  "text": "The telemedicine platform enforces encryption and identity verification for AI-mediated consults.",
+  "reference": "IT Act; CERT-In; Telemedicine Practice Guidelines 2020",
+  "evidence": "Security architecture, identity checks",
+  "applies_to": "Sub:Telemedicine",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/content/information-technology-act-2000",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6",
+  "sources": [
+   {
+    "label": "IT Act",
+    "url": "https://www.meity.gov.in/content/information-technology-act-2000"
+   },
+   {
+    "label": "CERT-In",
+    "url": "https://www.cert-in.org.in/"
+   },
+   {
+    "label": "Telemedicine Guidelines",
+    "url": "https://www.mohfw.gov.in/pdf/Telemedicine.pdf"
+   }
+  ]
+ }
+]

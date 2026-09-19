@@ -1,0 +1,361 @@
+[
+ {
+  "qid": "SU-01",
+  "sector": "Education",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "A policy governs the use of generative AI in research, theses and dissertations (permitted uses, mandatory disclosure, limits on AI-generated content) consistent with UGC guidance.",
+  "reference": "UGC position on AI/GenAI in academic writing & theses; UNESCO GenAI guidance",
+  "evidence": "GenAI-in-research policy, thesis declaration template",
+  "applies_to": "Sub:University",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   },
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   }
+  ]
+ },
+ {
+  "qid": "SU-02",
+  "sector": "Education",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "AI used in university-conducted admissions or merit-list generation is validated for fairness (reservation/category rules), with a documented grievance and appeal route.",
+  "reference": "UGC; Constitution (reservation); ISO 42001 Cl.6.1.4",
+  "evidence": "Admission-AI validation, appeals log",
+  "applies_to": "Sub:University",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   },
+   {
+    "label": "India Code",
+    "url": "https://www.indiacode.nic.in/"
+   },
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SU-03",
+  "sector": "Education",
+  "module_id": "M1",
+  "qtype": "Maturity",
+  "text": "An institutional ethics committee / IRB reviews AI used in human-subjects and biomedical research before approval.",
+  "reference": "ICMR ethics; UGC research ethics",
+  "evidence": "IRB SOP covering AI, approval records",
+  "applies_to": "Sub:University",
+  "focus_areas": "Research",
+  "weight": 2,
+  "source_url": "https://www.icmr.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.4-5; A.2; A.3",
+  "sources": [
+   {
+    "label": "ICMR",
+    "url": "https://www.icmr.gov.in/"
+   },
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SU-04",
+  "sector": "Education",
+  "module_id": "M3",
+  "qtype": "Maturity",
+  "text": "Research data used to train or evaluate AI is governed for provenance, IPR, consent and permissible-purpose limits (including DPDP research-use boundaries).",
+  "reference": "DPDP Act; ICMR data governance; institutional IP policy",
+  "evidence": "Research data-governance policy, dataset registers",
+  "applies_to": "Sub:University",
+  "focus_areas": "Research",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   },
+   {
+    "label": "ICMR",
+    "url": "https://www.icmr.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SU-05",
+  "sector": "Education",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Authorship and accountability norms for AI-assisted publications are defined (AI is not credited as an author; use is disclosed) in line with recognised publication ethics.",
+  "reference": "COPE guidance; UGC-CARE norms",
+  "evidence": "Publication-ethics policy",
+  "applies_to": "Sub:University",
+  "focus_areas": "Research",
+  "weight": 1,
+  "source_url": "https://publicationethics.org/guidance/guidelines",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "COPE",
+    "url": "https://publicationethics.org/guidance/guidelines"
+   },
+   {
+    "label": "UGC-CARE",
+    "url": "https://ugccare.unipune.ac.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SU-06",
+  "sector": "Education",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "Assessment design has been reviewed to remain valid in the presence of generative AI (redesigned tasks, viva/oral components, detection-as-signal not sole proof).",
+  "reference": "UGC academic integrity; UNESCO",
+  "evidence": "Assessment-redesign guidance, exam-board minutes",
+  "applies_to": "Sub:University",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   },
+   {
+    "label": "UNESCO",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   }
+  ]
+ },
+ {
+  "qid": "SU-07",
+  "sector": "Education",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Faculty and researchers receive training on responsible research AI, GenAI limitations and disclosure obligations.",
+  "reference": "NEP 2020; OECD",
+  "evidence": "Training curriculum and completion records",
+  "applies_to": "Sub:University",
+  "focus_areas": "Research",
+  "weight": 1,
+  "source_url": "https://www.education.gov.in/nep/about-nep",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "SU-08",
+  "sector": "Education",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "AI tools and third-party model access procured for research computing (HPC, cloud LLM APIs) are governed for data-sharing, cost and security.",
+  "reference": "ISO 42001 Cl.8; institutional procurement policy",
+  "evidence": "Research-computing AI usage policy, approved-tools list",
+  "applies_to": "Sub:University",
+  "focus_areas": "Research",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SC-01",
+  "sector": "Education",
+  "module_id": "M7",
+  "qtype": "Maturity",
+  "text": "A generative-AI use policy for student coursework and assessment is in place, aligned to the affiliating university's rules and UGC academic-integrity norms.",
+  "reference": "UGC 2018 Academic Integrity; affiliating-university rules",
+  "evidence": "College GenAI policy referencing university norms",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 3,
+  "source_url": "https://www.ugc.gov.in/",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.6; A.9",
+  "sources": [
+   {
+    "label": "UGC",
+    "url": "https://www.ugc.gov.in/"
+   }
+  ]
+ },
+ {
+  "qid": "SC-02",
+  "sector": "Education",
+  "module_id": "M2",
+  "qtype": "Maturity",
+  "text": "AI/ed-tech tools for teaching and learning are vetted before adoption, and no high-stakes decision (grades, progression) is fully automated without affiliating-university approval.",
+  "reference": "ISO 42001 Cl.6; affiliating-university policy",
+  "evidence": "Tool-vetting checklist, approvals",
+  "applies_to": "Sub:College",
+  "focus_areas": "Teaching & Learning",
+  "weight": 2,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.6; A.5",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SC-03",
+  "sector": "Education",
+  "module_id": "M3",
+  "qtype": "Maturity",
+  "text": "Student data shared with ed-tech / AI vendors is bound by processor terms (DPDP §8(2)), including data used to train vendor models.",
+  "reference": "DPDP Act §8(2)",
+  "evidence": "Vendor data-processing agreements",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; Cl.8; A.7",
+  "sources": [
+   {
+    "label": "DPDP Act",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+   }
+  ]
+ },
+ {
+  "qid": "SC-04",
+  "sector": "Education",
+  "module_id": "M5",
+  "qtype": "Maturity",
+  "text": "Students are informed when AI is used in grading, attendance or proctoring, and can seek human review.",
+  "reference": "MeitY transparency; OECD 1.3",
+  "evidence": "Student notice, review process",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.8",
+  "sources": [
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "SC-05",
+  "sector": "Education",
+  "module_id": "M8",
+  "qtype": "Maturity",
+  "text": "Students and faculty receive basic AI-literacy and safe-use guidance appropriate to the college context.",
+  "reference": "NEP 2020; OECD",
+  "evidence": "AI-literacy sessions, materials",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 2,
+  "source_url": "https://www.education.gov.in/nep/about-nep",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.7; A.4",
+  "sources": [
+   {
+    "label": "NEP 2020",
+    "url": "https://www.education.gov.in/nep/about-nep"
+   },
+   {
+    "label": "OECD",
+    "url": "https://oecd.ai/en/ai-principles"
+   }
+  ]
+ },
+ {
+  "qid": "SC-06",
+  "sector": "Education",
+  "module_id": "M9",
+  "qtype": "Maturity",
+  "text": "An inventory of AI/ed-tech tools in use (including free consumer tools used by staff) is maintained to surface shadow AI.",
+  "reference": "ISO 42001 Cl.7.5",
+  "evidence": "AI/ed-tech tool inventory",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.iso.org/standard/81230.html",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "Cl.8; A.6; A.10",
+  "sources": [
+   {
+    "label": "ISO 42001",
+    "url": "https://www.iso.org/standard/81230.html"
+   }
+  ]
+ },
+ {
+  "qid": "SC-07",
+  "sector": "Education",
+  "module_id": "M4",
+  "qtype": "Maturity",
+  "text": "AI tools are checked for accessibility and language inclusivity for a diverse student intake (regional languages, disability).",
+  "reference": "RPwD Act 2016; MeitY Sutra 4",
+  "evidence": "Accessibility/language review",
+  "applies_to": "Sub:College",
+  "focus_areas": "All",
+  "weight": 1,
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/15939",
+  "reviewed_on": "2026-07-22",
+  "iso42001": "A.5; A.6; A.7",
+  "sources": [
+   {
+    "label": "RPwD Act",
+    "url": "https://www.indiacode.nic.in/handle/123456789/15939"
+   },
+   {
+    "label": "MeitY",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf"
+   }
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "F1",
+  "sector": "Finance",
+  "name": "Governance & Board Accountability",
+  "standards": "ISO 42001 Cl.4–5; RBI FREE-AI (Governance pillar, Sutras 1,5); SEBI",
+  "focus": "Board-approved AI policy, AI committee, senior accountability, responsible-AI principles",
+  "base_weight": 12
+ },
+ {
+  "id": "F2",
+  "sector": "Finance",
+  "name": "Model Risk Management",
+  "standards": "US SR 11-7; RBI FREE-AI; ISO 42001 Cl.6,8; ISO 23894",
+  "focus": "Model inventory & tiering, independent validation, sensitivity testing, monitoring, effective challenge",
+  "base_weight": 15
+ },
+ {
+  "id": "F3",
+  "sector": "Finance",
+  "name": "Data Governance & Privacy",
+  "standards": "DPDP Act 2023 §§5–13; DPDP Rules 2025; ISO 42001 Cl.7.4; ISO 27001",
+  "focus": "Consent, breach response, data-principal rights, training-data lineage/quality, SDF readiness",
+  "base_weight": 12
+ },
+ {
+  "id": "F4",
+  "sector": "Finance",
+  "name": "Fairness, Bias & Fair Lending",
+  "standards": "EU AI Act Art.10/15 (Annex III 5(b)); RBI Sutra 4; ISO 42001 Annex A; NIST AI RMF",
+  "focus": "Bias testing on credit/underwriting, proxy analysis, fairness metrics, remediation",
+  "base_weight": 10
+ },
+ {
+  "id": "F5",
+  "sector": "Finance",
+  "name": "Transparency, Disclosure & Explainability",
+  "standards": "RBI Sutras 2,6; EU AI Act Art.13; ISO 42001 Cl.7.5, 9",
+  "focus": "Explainability & reason codes, customer AI disclosure, model cards, traceability, GenAI controls",
+  "base_weight": 10
+ },
+ {
+  "id": "F6",
+  "sector": "Finance",
+  "name": "Consumer & Investor Protection",
+  "standards": "RBI/SEBI conduct; SEBI AI/ML 2025; Consumer Protection Act 2019; fair-lending",
+  "focus": "Adverse-action reasons, grievance redress, human review, suitability, investor disclosure",
+  "base_weight": 10
+ },
+ {
+  "id": "F7",
+  "sector": "Finance",
+  "name": "Testing & Validation",
+  "standards": "SEBI AI/ML 2025; SR 11-7; ISO 42001 Cl.8; NIST AI RMF (Measure)",
+  "focus": "Pre-production testing, backtesting/champion-challenger, robustness, UAT, retest on change",
+  "base_weight": 8
+ },
+ {
+  "id": "F8",
+  "sector": "Finance",
+  "name": "Security & Cyber Resilience",
+  "standards": "ISO 27001; RBI cyber & CERT-In; ISO 42001 Cl.8; ISO 22301",
+  "focus": "AI in ISMS scope, adversarial-ML defence, incident response, continuity, third-party security",
+  "base_weight": 8
+ },
+ {
+  "id": "F9",
+  "sector": "Finance",
+  "name": "Procurement & Model Lifecycle",
+  "standards": "ISO 42001 Cl.7–8; DPDP §8(2); RBI outsourcing/IT governance",
+  "focus": "Vendor due diligence, contracts, shadow-AI discovery, versioning/reproducibility, decommissioning",
+  "base_weight": 8
+ },
+ {
+  "id": "F10",
+  "sector": "Finance",
+  "name": "Monitoring, Audit & Assurance",
+  "standards": "ISO 42001 Cl.9–10; RBI FREE-AI (Assurance pillar)",
+  "focus": "KPIs/MI, independent internal audit, management review & CAPA, regulatory audit readiness",
+  "base_weight": 7
+ }
+]
