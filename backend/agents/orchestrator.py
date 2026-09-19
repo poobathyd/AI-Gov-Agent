@@ -5,6 +5,7 @@ Manages conversation state, context window, and guardrails.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass
 from pathlib import Path
@@ -147,7 +148,7 @@ CRITICAL RULES:
         sources: List[Dict[str, str]] = []
         try:
             provider = self._get_provider()
-            raw_response = provider.chat(messages)
+            raw_response = await asyncio.to_thread(provider.chat, messages)
             response_text = sanitize_output(raw_response, sector)
 
             # Derive citation sources from the response content
