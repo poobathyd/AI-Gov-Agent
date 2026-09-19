@@ -64,6 +64,24 @@ const MATURITY = [
   ["4", "Optimized", "Monitored with KPIs, audited, continuously improved."],
 ];
 
+function renderWizardBar(current) {
+  const steps = [
+    { id: "profile", num: 1, label: "1. Profile Intake" },
+    { id: "questions", num: 2, label: "2. Controls Audit" },
+    { id: "report", num: 3, label: "3. Dashboard & Roadmap" },
+  ];
+  return (
+    <div className="step-wizard-bar animate-fade-in" style={{ maxWidth: 580, margin: "0 auto 24px" }}>
+      {steps.map((s) => (
+        <div key={s.id} className={`step-node ${current === s.id ? "active" : ""}`}>
+          <span className="step-badge">{s.num}</span>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   const [token, setToken] = useState(
     typeof window !== "undefined" ? localStorage.getItem("token") : null);
@@ -387,36 +405,39 @@ export default function Home() {
 
   /* ---------------- Profile ---------------- */
   if (step === "profile") return (
-    <div className="card">
-      <div className="userbar">Signed in as <b>{userName}</b>
-        <a onClick={() => setStep("home")}>My assessments</a>
-        <a onClick={logout}>Log out</a></div>
-      <h1>Institution Profile</h1>
-      <p>The assessment adapts to your answers — applicable questions and weights change.</p>
-      <label>Sector</label>
-      <select value={profile.sector} onChange={(e) => selectSector(e.target.value)}>
-        {SECTORS.map((s) => <option key={s}>{s}</option>)}
-      </select>
-      <label>{NAME_LABEL[profile.sector] || "Institution name"}</label>
-      <input type="text" value={profile.institution_name}
-        onChange={(e) => setProfile({ ...profile, institution_name: e.target.value })}
-        placeholder={{ Healthcare: "e.g., ABC Hospital", Finance: "e.g., ABC Bank" }[profile.sector] || "e.g., ABC University"} />
-      {(PROFILE_FIELDS_BY_SECTOR[profile.sector] || []).map(([key, lbl, opts]) => (
-        <div key={key}>
-          <label>{lbl}</label>
-          <select value={profile[key] ?? opts[0]} onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}>
-            {opts.map((o) => <option key={o}>{o}</option>)}
-          </select>
-        </div>
-      ))}
-      <label>Self-rated AI maturity (1–5)</label>
-      <select value={profile.self_rating}
-        onChange={(e) => setProfile({ ...profile, self_rating: +e.target.value })}>
-        {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
-      </select>
-      <button disabled={!profile.institution_name || busy} onClick={startAssessment}>
-        {busy ? "Loading…" : "Start Assessment"}
-      </button>
+    <div className="animate-fade-in" style={{ maxWidth: 740, margin: "0 auto" }}>
+      {renderWizardBar("profile")}
+      <div className="card">
+        <div className="userbar">Signed in as <b>{userName}</b>
+          <a onClick={() => setStep("home")}>My assessments</a>
+          <a onClick={logout}>Log out</a></div>
+        <h1>Institution Profile</h1>
+        <p style={{ color: "#64748b", marginTop: 4 }}>The assessment adapts to your sector and operational profile — applicable questions and weights adjust dynamically.</p>
+        <label>Sector</label>
+        <select value={profile.sector} onChange={(e) => selectSector(e.target.value)}>
+          {SECTORS.map((s) => <option key={s}>{s}</option>)}
+        </select>
+        <label>{NAME_LABEL[profile.sector] || "Institution name"}</label>
+        <input type="text" value={profile.institution_name}
+          onChange={(e) => setProfile({ ...profile, institution_name: e.target.value })}
+          placeholder={{ Healthcare: "e.g., ABC Hospital", Finance: "e.g., ABC Bank" }[profile.sector] || "e.g., ABC University"} />
+        {(PROFILE_FIELDS_BY_SECTOR[profile.sector] || []).map(([key, lbl, opts]) => (
+          <div key={key}>
+            <label>{lbl}</label>
+            <select value={profile[key] ?? opts[0]} onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}>
+              {opts.map((o) => <option key={o}>{o}</option>)}
+            </select>
+          </div>
+        ))}
+        <label>Self-rated AI maturity (1–5)</label>
+        <select value={profile.self_rating}
+          onChange={(e) => setProfile({ ...profile, self_rating: +e.target.value })}>
+          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+        </select>
+        <button className="btn-gradient" style={{ marginTop: 22, width: "100%" }} disabled={!profile.institution_name || busy} onClick={startAssessment}>
+          {busy ? "Configuring Controls..." : "Start Governance Assessment →"}
+        </button>
+      </div>
     </div>
   );
 
@@ -436,13 +457,14 @@ export default function Home() {
     }).length;
 
     return (
-      <>
-        <div className="card legend">
+      <div className="animate-fade-in">
+        {renderWizardBar("questions")}
+        <div className="card legend" style={{ marginBottom: 20 }}>
           <div className="userbar">Signed in as <b>{userName}</b>
             <a onClick={() => setStep("home")}>My assessments</a>
             <a onClick={logout}>Log out</a></div>
           <h2>How to score — the 0–4 maturity scale</h2>
-          <div className="matgrid">
+          <div className="matgrid" style={{ marginTop: 12 }}>
             {MATURITY.map(([n, name, desc]) => (
               <div key={n} className="matcell">
                 <span className="matnum">{n}</span>
@@ -451,30 +473,47 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="gatenote"><span className="gatechip">GATE</span> Pass/Fail items may be legal duties or policy gates. Failed or unanswered items cap the rating. Marking NA requires a written reason.</p>
+          <p className="gatenote" style={{ marginTop: 14 }}>
+            <span className="gate-badge">GATE</span> Pass/Fail controls represent statutory obligations or mandatory board gates. Failed or unanswered gates cap your overall score.
+          </p>
         </div>
 
         <div className="card">
-          <h1>Assessment <span className="pill">{answered}/{questions.length} answered</span>
-            {saveState === "pending" && <span className="savestatus pending">Saving…</span>}
-            {saveState === "saved" && <span className="savestatus">Saved</span>}
-            {saveState === "error" && <span className="savestatus" style={{ color: "#c62828" }}>Save failed</span>}
-          </h1>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+            <h1 style={{ fontSize: "1.4rem", margin: 0 }}>
+              Audit Controls Checklist <span className="chip" style={{ marginLeft: 8, background: "#eff6ff", color: "var(--brand-primary)" }}>{answered}/{questions.length} answered</span>
+            </h1>
+            <div>
+              {saveState === "pending" && <span className="savestatus pending">● Auto-saving…</span>}
+              {saveState === "saved" && <span className="savestatus">✓ All changes saved</span>}
+              {saveState === "error" && <span className="savestatus" style={{ color: "#c62828" }}>⚠ Save error</span>}
+            </div>
+          </div>
+
           {groups.map((g, gi) => (
-            <section key={g.id}>
-              <h2 className="modhead">{gi + 1}. {g.name}</h2>
+            <section key={g.id} style={{ marginBottom: 28 }}>
+              <h2 className="modhead" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span>{gi + 1}. {g.name}</span>
+                <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "#64748b" }}>{g.qs.length} controls</span>
+              </h2>
               {g.qs.map((q) => (
-                <div key={q.qid} className={`q ${q.qtype === "Gate" ? "gate" : ""}`}>
-                  <div className="mod">{q.qid}{q.qtype === "Gate" &&
-                    <span className="gatechip">GATE</span>}</div>
-                  <div>{q.text}</div>
-                  <div className="ref">
+                <div key={q.qid} className={`q-card ${q.qtype === "Gate" ? "gate-card" : ""}`}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                    <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--brand-primary)", letterSpacing: "0.04em" }}>
+                      {q.qid}
+                    </div>
+                    {q.qtype === "Gate" && (
+                      <span className="gate-badge">Mandatory Legal Gate</span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "#0f172a", lineHeight: 1.45 }}>{q.text}</div>
+                  <div className="ref" style={{ color: "#64748b", marginTop: 4, fontSize: "0.8rem" }}>
                     {q.reference}
                     {q.sources && q.sources.length > 0 && (
                       <> · Sources: {q.sources.map((s, i) => (
                         <span key={s.url}>
                           {i > 0 && ", "}
-                          <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                          <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-primary)" }}>{s.label} ↗</a>
                         </span>
                       ))}</>
                     )}
@@ -482,46 +521,55 @@ export default function Home() {
                     {q.iso42001 && <span className="isotag"> · ISO 42001: {q.iso42001}</span>}
                   </div>
                   {q.evidence && (
-                    <div className="evhint"><b>Evidence that would satisfy this control:</b> {q.evidence}</div>
+                    <div className="evhint" style={{ background: "#f8fafc", border: "1px solid var(--border-subtle)", borderRadius: 8, padding: "10px 12px", marginTop: 8 }}>
+                      <b style={{ color: "#1e293b" }}>Required Audit Evidence:</b> {q.evidence}
+                    </div>
                   )}
-                  <div className="scale">
+                  <div className="scale-group">
                     {q.qtype === "Gate"
                       ? ["Pass", "Fail", "NA"].map((v) => (
-                          <button key={v} className={answers[q.qid] === v ? "sel" : ""}
-                            onClick={() => setAnswer(q.qid, v)}>{v}</button>))
+                          <button key={v} className={`scale-btn ${answers[q.qid] === v ? "selected" : ""}`}
+                            onClick={() => setAnswer(q.qid, v)}>
+                            {v}
+                          </button>))
                       : MATURITY.map(([n, name]) => (
-                          <button key={n} className={answers[q.qid] === +n ? "sel" : ""}
+                          <button key={n} className={`scale-btn ${answers[q.qid] === +n ? "selected" : ""}`}
                             title={MATURITY[+n][2]}
                             onClick={() => setAnswer(q.qid, +n)}>
-                            {n}<small>{name}</small>
+                            <b>{n}</b>
+                            <small>{name}</small>
                           </button>))}
                   </div>
                   {q.qtype === "Gate" && answers[q.qid] === "NA" && !(comments[q.qid] || "").trim() && (
-                    <p className="warnnote">NA requires a written reason. Without it this gate is treated as unanswered (failed).</p>
+                    <p className="warnnote" style={{ color: "var(--status-warn)", marginTop: 6, fontSize: "0.8rem" }}>
+                      ⚠ NA selection requires a documented rationale below.
+                    </p>
                   )}
                   <textarea className="qcomment"
                     placeholder={q.qtype === "Gate" && answers[q.qid] === "NA"
-                      ? "Required: why this gate does not apply"
-                      : "Comment / attestation note (optional)"}
+                      ? "Required: explain why this statutory gate does not apply to your institution"
+                      : "Optional: notes, policy references, or internal documentation link..."}
                     value={comments[q.qid] || ""}
                     onChange={(e) => setComment(q.qid, e.target.value)} />
-                  <div className="qmeta">
-                    <label className="qfile">
-                      Evidence (PDF/PNG/JPG, max 5MB)
+                  <div className="qmeta" style={{ marginTop: 8 }}>
+                    <label className="qfile" style={{ margin: 0 }}>
+                      📎 Upload Evidence (PDF, PNG, JPG max 5MB)
                       <input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadEvidence(q.qid, f); e.target.value = ""; }} />
                     </label>
-                    {evidenceMeta[q.qid]?.name && <span>{evidenceMeta[q.qid].name}</span>}
+                    {evidenceMeta[q.qid]?.name && <span style={{ fontSize: "0.8rem", color: "var(--brand-primary)", fontWeight: 600 }}>✓ {evidenceMeta[q.qid].name}</span>}
                   </div>
                 </div>
               ))}
             </section>
           ))}
-          <button disabled={busy} onClick={submitAnswers}>
-            {busy ? "Scoring…" : "Generate Report"}
-          </button>
+          <div style={{ textAlign: "center", paddingTop: 16 }}>
+            <button className="btn-gradient" style={{ padding: "14px 36px", fontSize: "1rem" }} disabled={busy} onClick={submitAnswers}>
+              {busy ? "Scoring Assessment…" : "Generate Audit Report & Roadmap →"}
+            </button>
+          </div>
         </div>
-      </>
+      </div>
     );
   }
 
@@ -558,7 +606,8 @@ export default function Home() {
   ) : null;
 
   return (
-    <>
+    <div className="animate-fade-in" style={{ maxWidth: 1040, margin: "0 auto" }}>
+      {renderWizardBar("report")}
       <div className="card">
         <div className="userbar">Signed in as <b>{userName}</b>
           <a onClick={() => setStep("home")}>My assessments</a>
@@ -688,14 +737,14 @@ export default function Home() {
         </div>
         <p className="disclaimer">Readiness assessment for decision support only — not legal
           advice and not an ISO/IEC 42001 certification audit.</p>
-        <button onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
+        <button className="btn-gradient" onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
           Back to assessments
         </button>
-        <button className="secondary" style={{ marginLeft: 8 }}
+        <button className="btn-secondary" style={{ marginLeft: 8 }}
           onClick={() => { setStep("profile"); setAnswers({}); setComments({}); setEvidenceMeta({}); setReport(null); setAid(null); }}>
           New Assessment
         </button>
       </div>
-    </>
+    </div>
   );
 }

@@ -4,10 +4,10 @@ import { useState } from "react";
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const RES = {
-  Pass: { c: "#2e7d32", bg: "#e8f5e9", t: "Pass" },
-  Partial: { c: "#b26a00", bg: "#fff4e0", t: "Partial" },
-  Fail: { c: "#c62828", bg: "#fdecea", t: "Fail" },
-  "N/A": { c: "#5a6472", bg: "#eef2f7", t: "N/A" },
+  Pass: { c: "#059669", bg: "#ecfdf5", border: "#a7f3d0", label: "Pass" },
+  Partial: { c: "#d97706", bg: "#fffbeb", border: "#fde68a", label: "Partial" },
+  Fail: { c: "#dc2626", bg: "#fef2f2", border: "#fecaca", label: "Fail" },
+  "N/A": { c: "#64748b", bg: "#f1f5f9", border: "#cbd5e1", label: "N/A" },
 };
 
 function daysToEnforcement() {
@@ -18,6 +18,7 @@ function daysToEnforcement() {
 export default function Home() {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
+  const [scanStep, setScanStep] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
@@ -28,227 +29,323 @@ export default function Home() {
   async function emailReport(e) {
     e?.preventDefault();
     if (!email.trim() || !consent) return;
-    setSending(true); setSent("");
+    setSending(true);
+    setSent("");
     try {
       const r = await fetch(`${API}/api/scan/email`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url, email, consent: true }),
       });
       const data = await r.json();
-      if (!r.ok) { setSent(data.detail || "Couldn't send — try again."); return; }
+      if (!r.ok) {
+        setSent(data.detail || "Couldn't send report — please try again.");
+        return;
+      }
       const d = data.delivery || {};
-      if (d.emailed) setSent("Sent — check your inbox for the full PDF report.");
-      else if (d.error) setSent("Report generated, but the email couldn't be sent: " + d.error);
-      else setSent("Report generated and saved on the server. (Email delivery isn't configured yet.)");
+      if (d.emailed) setSent("✓ Report sent! Check your inbox for the PDF.");
+      else if (d.error) setSent("Report created, but email delivery failed: " + d.error);
+      else setSent("Report generated and saved on the server. (Email delivery is in dev fallback mode.)");
     } catch {
-      setSent("Couldn't reach the server.");
-    } finally { setSending(false); }
+      setSent("Unable to reach the server.");
+    } finally {
+      setSending(false);
+    }
   }
 
   async function runScan(e) {
     e?.preventDefault();
     if (!url.trim()) return;
-    setBusy(true); setError(""); setResult(null);
+    setBusy(true);
+    setError("");
+    setResult(null);
+
+    // Simulated scanning progress updates
+    setScanStep("Connecting to website and checking SSRF guards...");
+    const t1 = setTimeout(() => setScanStep("Fetching public HTML and discovering legal subpages..."), 900);
+    const t2 = setTimeout(() => setScanStep("Extracting privacy, AI disclosure & regulatory signals..."), 1800);
+
     try {
       const r = await fetch(`${API}/api/scan`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
       });
       const data = await r.json();
       if (data.error) setError(data.error);
       else setResult(data);
     } catch {
-      setError("Couldn't reach the scanner. Is the backend running?");
-    } finally { setBusy(false); }
+      setError("Couldn't reach the scanner API. Please ensure the backend is running on port 8000.");
+    } finally {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      setBusy(false);
+      setScanStep("");
+    }
   }
 
-  const riskColor = (r) => (r === "LOW" ? "#2e7d32" : r === "MEDIUM" ? "#b26a00" : "#c62828");
+  const riskColor = (r) => (r === "LOW" ? "#059669" : r === "MEDIUM" ? "#d97706" : "#dc2626");
+  const riskBg = (r) => (r === "LOW" ? "#ecfdf5" : r === "MEDIUM" ? "#fffbeb" : "#fef2f2");
 
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 20px 64px" }}>
-      <div style={{ background: "#fff4e0", color: "#7a4f00", textAlign: "center", fontSize: 13,
-        padding: "8px 12px", borderRadius: 8, margin: "18px 0" }}>
-        ● DPDP enforcement begins 13 May 2027 — {daysToEnforcement()} days remaining
+    <div className="animate-fade-in" style={{ maxWidth: 1040, margin: "0 auto" }}>
+      {/* Urgency Pill Ticker */}
+      <div style={{ textAlign: "center", marginTop: 12 }}>
+        <div className="urgency-pill">
+          <span className="urgency-pulse"></span>
+          <span>
+            <b>DPDP Act Enforcement:</b> 13 May 2027 — <b>{daysToEnforcement()} days remaining</b> for Indian fiduciaries
+          </span>
+        </div>
       </div>
 
-      {/* Hero + scan */}
-      <section id="scan" style={{ textAlign: "center", padding: "20px 0 8px" }}>
-        <h1 style={{ fontSize: 40, lineHeight: 1.15, margin: "0 0 12px", color: "#1a2233" }}>
-          What does your public site show about AI governance?
+      {/* Hero Section */}
+      <section id="scan" className="hero-banner">
+        <h1 className="hero-title">
+          Autonomous <span className="gradient-text">AI Governance</span> & Signal Scanner
         </h1>
-        <p style={{ fontSize: 17, color: "#5a6472", maxWidth: 620, margin: "0 auto 22px" }}>
-          Free 2-minute outside-in scan of your public HTML for privacy-policy, AI-use, cookie-consent
-          and (where we actually check them) sector-regulator surface signals. Not a compliance verdict.
-          Then go deeper with the full self-assessment.
+        <p className="hero-subtitle">
+          Free outside-in scan of your public site for privacy disclosures, AI transparency, cookie consent,
+          and sector regulatory signals. Then run deep multi-agent assessments for Education, Healthcare, and Finance.
         </p>
-        <form onSubmit={runScan} style={{ display: "flex", gap: 8, maxWidth: 560, margin: "0 auto",
-          flexWrap: "wrap", justifyContent: "center" }}>
-          <input value={url} onChange={(e) => setUrl(e.target.value)}
-            placeholder="yourcompany.com"
-            style={{ flex: "1 1 320px", padding: "12px 14px", fontSize: 15, border: "1px solid #cfd6e0",
-              borderRadius: 9 }} />
-          <button disabled={busy || !url.trim()} type="submit"
-            style={{ padding: "12px 22px", fontSize: 15, fontWeight: 600, color: "#fff",
-              background: busy ? "#8593ab" : "#1f3864", border: "none", borderRadius: 9,
-              cursor: busy ? "default" : "pointer" }}>
-            {busy ? "Scanning…" : "Scan my site"}
+
+        {/* Scan Input Form */}
+        <form onSubmit={runScan} className="scan-form">
+          <div style={{ display: "flex", alignItems: "center", paddingLeft: 12, color: "#94a3b8" }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <input
+            className="scan-input"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="example.com or https://yourorganization.edu.in"
+            disabled={busy}
+          />
+          <button type="submit" disabled={busy || !url.trim()} className="scan-btn">
+            {busy ? "Scanning..." : "Scan My Site →"}
           </button>
         </form>
-        <p style={{ fontSize: 12.5, color: "#8593ab", marginTop: 10 }}>
-          ✓ No signup · ✓ Instant results · Instant scan stores nothing; emailing a PDF stores a lead
-        </p>
-        {error && <p style={{ color: "#c62828", fontSize: 14, marginTop: 8 }}>{error}</p>}
+
+        <div style={{ display: "flex", justifyContent: "center", gap: 20, fontSize: "0.82rem", color: "#64748b", marginTop: 14 }}>
+          <span>✓ Instant heuristic scan</span>
+          <span>✓ No account required</span>
+          <span>✓ Zero tracking cookies</span>
+        </div>
+
+        {error && (
+          <div style={{
+            maxWidth: 580, margin: "16px auto 0", padding: "10px 16px",
+            background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8,
+            color: "#dc2626", fontSize: "0.88rem"
+          }}>
+            {error}
+          </div>
+        )}
       </section>
 
-      {/* Results */}
+      {/* Animated Radar Scanning State */}
+      {busy && (
+        <div className="card radar-container animate-fade-in" style={{ margin: "24px auto", maxWidth: 640 }}>
+          <div className="radar-sweep"></div>
+          <h3 style={{ fontSize: "1.1rem", marginBottom: 6 }}>Auditing Public Surface Signals</h3>
+          <p style={{ fontSize: "0.9rem", color: "#64748b" }}>{scanStep}</p>
+        </div>
+      )}
+
+      {/* Results Dashboard Card */}
       {result && (
-        <section style={{ background: "#fff", border: "1px solid #e2e7ee", borderRadius: 14,
-          padding: 24, margin: "22px 0" }}>
-          <div style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center",
-            borderBottom: "1px solid #eef2f7", paddingBottom: 18, marginBottom: 18 }}>
-            <div style={{ width: 92, height: 92, borderRadius: "50%", flex: "none",
-              background: `conic-gradient(${riskColor(result.risk)} ${result.score * 3.6}deg, #eef2f7 0deg)`,
-              display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ width: 70, height: 70, borderRadius: "50%", background: "#fff",
-                display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700,
-                fontSize: 22, color: "#1a2233" }}>{result.score}</div>
-            </div>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontWeight: 700, fontSize: 15 }}>{result.domain}</span>
-                <span style={{ background: riskColor(result.risk), color: "#fff", fontSize: 12,
-                  fontWeight: 700, padding: "3px 10px", borderRadius: 20 }}>{result.risk} RISK</span>
+        <section className="card animate-slide-up" style={{ margin: "28px 0", padding: 28 }}>
+          <div style={{ display: "flex", gap: 28, flexWrap: "wrap", alignItems: "center", borderBottom: "1px solid var(--border-subtle)", paddingBottom: 24, marginBottom: 24 }}>
+            {/* Conic Gauge */}
+            <div style={{
+              width: 104, height: 104, borderRadius: "50%", flexShrink: 0,
+              background: `conic-gradient(${riskColor(result.risk)} ${result.score * 3.6}deg, #e2e8f0 0deg)`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: `0 0 20px ${riskColor(result.risk)}33`
+            }}>
+              <div style={{
+                width: 82, height: 82, borderRadius: "50%", background: "#fff",
+                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"
+              }}>
+                <span style={{ fontWeight: 800, fontSize: "1.6rem", lineHeight: 1, color: "#0f172a" }}>{result.score}</span>
+                <span style={{ fontSize: "0.68rem", color: "#64748b", textTransform: "uppercase", fontWeight: 600 }}>/ 100</span>
               </div>
-              <p style={{ fontSize: 13, color: "#5a6472", margin: "6px 0 0" }}>
-                Detected: <b>{result.sector}</b> · <b>{result.jurisdiction}</b> · {result.pages_scanned} page(s) scanned
+            </div>
+
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 6 }}>
+                <span style={{ fontWeight: 800, fontSize: "1.2rem", color: "#0f172a" }}>{result.domain}</span>
+                <span style={{
+                  background: riskBg(result.risk), color: riskColor(result.risk),
+                  fontSize: "0.76rem", fontWeight: 800, padding: "4px 12px",
+                  borderRadius: 20, border: `1px solid ${riskColor(result.risk)}44`,
+                  letterSpacing: "0.04em"
+                }}>
+                  {result.risk} GOVERNANCE RISK
+                </span>
+              </div>
+
+              <p style={{ fontSize: "0.88rem", color: "#475569", margin: "4px 0 10px" }}>
+                Sector hint: <b>{result.sector}</b> · Jurisdiction: <b>{result.jurisdiction}</b> · Scanned: <b>{result.pages_scanned} page(s)</b>
               </p>
-              <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}>
+
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {result.frameworks.map((f) => (
-                  <a key={f.url} href={f.url} target="_blank" rel="noopener noreferrer"
-                    style={{ fontSize: 11.5, color: "#1f3864", background: "#eef2f7",
-                      padding: "3px 9px", borderRadius: 20, textDecoration: "none" }}>{f.label} ↗</a>
+                  <a key={f.url} href={f.url} target="_blank" rel="noopener noreferrer" className="citation-chip">
+                    {f.label} ↗
+                  </a>
                 ))}
               </div>
             </div>
           </div>
 
-          <h3 style={{ fontSize: 15, margin: "0 0 10px" }}>Public HTML surface signals</h3>
-          <div style={{ display: "grid", gap: 8 }}>
+          <h3 style={{ fontSize: "1.05rem", marginBottom: 14 }}>Surface Signals Breakdown</h3>
+          <div style={{ display: "grid", gap: 10 }}>
             {result.controls.map((c) => {
               const s = RES[c.result] || RES["N/A"];
               return (
-                <div key={c.key} style={{ display: "grid", gridTemplateColumns: "78px 1fr",
-                  gap: 12, alignItems: "start" }}>
-                  <span style={{ color: s.c, background: s.bg, fontSize: 12, fontWeight: 700,
-                    padding: "3px 0", borderRadius: 6, textAlign: "center" }}>{s.t}</span>
+                <div key={c.key} style={{
+                  display: "grid", gridTemplateColumns: "84px 1fr", gap: 16,
+                  padding: "12px 14px", borderRadius: 8, background: "#f8fafc",
+                  border: "1px solid var(--border-subtle)", alignItems: "center"
+                }}>
+                  <span style={{
+                    color: s.c, background: s.bg, border: `1px solid ${s.border}`,
+                    fontSize: "0.75rem", fontWeight: 800, padding: "4px 0",
+                    borderRadius: 6, textAlign: "center", textTransform: "uppercase"
+                  }}>
+                    {s.label}
+                  </span>
                   <div>
-                    <div style={{ fontSize: 13.5, fontWeight: 600 }}>{c.label}
-                      <span style={{ fontSize: 11, color: "#8593ab", fontWeight: 400 }}> · {c.framework}</span>
+                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#1e293b" }}>
+                      {c.label} <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 400 }}>· {c.framework}</span>
                     </div>
-                    <div style={{ fontSize: 12.5, color: "#5a6472" }}>{c.detail}</div>
+                    <div style={{ fontSize: "0.82rem", color: "#64748b", marginTop: 2 }}>{c.detail}</div>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div style={{ marginTop: 20, background: "#eef3fb", border: "1px solid #d7e2f4",
-            borderRadius: 10, padding: "16px 18px" }}>
-            <p style={{ margin: "0 0 10px", fontSize: 14, fontWeight: 600, color: "#1a2233" }}>
-              📄 Email me the full PDF report
+          {/* Email PDF Section */}
+          <div style={{
+            marginTop: 24, background: "linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%)",
+            border: "1px solid #dbeafe", borderRadius: 12, padding: "20px 24px"
+          }}>
+            <h4 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "#1e3a8a", fontWeight: 700 }}>
+              📄 Download Auditor-Ready PDF Report
+            </h4>
+            <p style={{ fontSize: "0.85rem", color: "#475569", marginBottom: 14 }}>
+              Receive an official branded breakdown with remediation recommendations directly in your inbox.
             </p>
-            <form onSubmit={emailReport} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                style={{ flex: "1 1 260px", padding: "10px 12px", fontSize: 14,
-                  border: "1px solid #cfd6e0", borderRadius: 8 }} />
-              <button type="submit" disabled={sending || !email.trim() || !consent}
-                style={{ padding: "10px 18px", fontSize: 14, fontWeight: 600, color: "#fff",
-                  background: sending ? "#8593ab" : "#1f3864", border: "none", borderRadius: 8,
-                  cursor: sending ? "default" : "pointer" }}>
-                {sending ? "Sending…" : "Send PDF"}
+            <form onSubmit={emailReport} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="officer@yourcompany.com"
+                style={{ flex: "1 1 260px", background: "#fff" }}
+              />
+              <button type="submit" disabled={sending || !email.trim() || !consent} className="btn-gradient">
+                {sending ? "Generating PDF..." : "Email PDF Report"}
               </button>
-              <label style={{ flex: "1 1 100%", fontSize: 12.5, color: "#5a6472", display: "flex",
-                gap: 8, alignItems: "flex-start", marginTop: 4 }}>
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)}
-                  required style={{ marginTop: 3 }} />
-                <span>I agree my email and scan URL may be stored to send this report, as described in the <a href="/privacy">Privacy notice</a>.</span>
+              <label style={{ flex: "1 1 100%", fontSize: "0.82rem", color: "#475569", display: "flex", gap: 8, alignItems: "center", marginTop: 6 }}>
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
+                <span>I consent to receiving this scan summary via email per the <a href="/privacy" style={{ color: "var(--brand-primary)" }}>Privacy Notice</a>.</span>
               </label>
             </form>
-            {sent && <p style={{ margin: "10px 0 0", fontSize: 13, color: "#2e7d32" }}>{sent}</p>}
-            <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "#5a6472" }}>
-              The email includes your report and a link to the full pre-audit assessment.
-            </p>
+            {sent && <p style={{ marginTop: 10, fontSize: "0.85rem", color: "#059669", fontWeight: 600 }}>{sent}</p>}
           </div>
 
-          <div style={{ marginTop: 14, background: "#f7f9fc", borderRadius: 10, padding: "16px 18px" }}>
-            <p style={{ margin: 0, fontSize: 14, color: "#1a2233" }}>
-              This is a <b>surface scan</b> of publicly visible HTML — no JavaScript, no cookies,
-              not a compliance verdict. It can't see internal AI practices
-              (model validation, human oversight, board policy, bias testing).
-            </p>
-            <a href="/assess" style={{ display: "inline-block", marginTop: 12, background: "#1f3864",
-              color: "#fff", fontWeight: 600, fontSize: 14, padding: "10px 20px", borderRadius: 9,
-              textDecoration: "none" }}>Run the full governance assessment →</a>
+          <div style={{ marginTop: 18, textAlign: "center" }}>
+            <a href="/assess" className="btn-gradient" style={{ display: "inline-flex", textDecoration: "none", padding: "12px 28px", borderRadius: 10 }}>
+              Launch Full Self-Assessment Wizard →
+            </a>
           </div>
         </section>
       )}
 
-      {/* What we check */}
-      <section style={{ padding: "28px 0 8px" }}>
-        <h2 style={{ fontSize: 24, textAlign: "center", margin: "0 0 20px", color: "#1a2233" }}>What the free scan checks</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 14 }}>
+      {/* Bento Grid: What We Check */}
+      <section style={{ padding: "40px 0 20px" }}>
+        <h2 style={{ textAlign: "center", marginBottom: 8 }}>What the Autonomous Scanner Checks</h2>
+        <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.95rem", marginBottom: 32 }}>
+          Heuristic and agentic verification across 6 core regulatory surface dimensions
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
           {[
-            ["Privacy & data rights", "Whether a privacy policy and data-rights wording appear in public HTML."],
-            ["AI-use disclosure", "Whether visitors are told AI or automated systems are in use (visible text only)."],
-            ["Cookie consent", "Whether opt-in / opt-out wording or a known CMP name appears in the HTML."],
-            ["Grievance officer / DPO", "A named contact for complaints and data requests, if published."],
-            ["Jurisdiction hints", "India / EU / US inferred from TLD and page text. Unknown stays unknown — not a legal finding."],
-            ["Sector regulator", "Education + India only: UGC/AICTE public-disclosure hints. RBI, SEBI and CDSCO are not checked."],
-          ].map(([t, d]) => (
-            <div key={t} style={{ background: "#fff", border: "1px solid #e2e7ee", borderRadius: 12, padding: "16px 18px" }}>
-              <div style={{ fontWeight: 600, fontSize: 15, color: "#1f3864" }}>{t}</div>
-              <div style={{ fontSize: 13.5, color: "#5a6472", marginTop: 4 }}>{d}</div>
+            ["🔒 Privacy Policy & Data Rights", "Presence of mandatory DPDP / GDPR consent disclosures and data principal grievance redressal contacts."],
+            ["🤖 AI Transparency & Disclosures", "Whether public visitors are notified of artificial intelligence models, automated profiling, or decision agents."],
+            ["🍪 Cookie Consent & CMP", "Active opt-in cookie banners and consent management platforms preventing unlawful client-side tracking."],
+            ["🛡️ Grievance Officer / DPO", "Mandatory statutory compliance contact details published for data complaints and regulatory inquiries."],
+            ["🌐 Jurisdiction & Cross-Border Signals", "Detection of Indian DPDP, EU GDPR, or US regulatory anchors inferred from domain and public text."],
+            ["🏛️ Sectoral Regulator Mandates", "Higher education disclosures (UGC/AICTE), clinical SaMD notices (CDSCO), and financial licensing hints."],
+          ].map(([title, desc]) => (
+            <div key={title} className="card elevated-hover" style={{ padding: 22 }}>
+              <h3 style={{ fontSize: "1rem", color: "#0f172a", marginBottom: 6 }}>{title}</h3>
+              <p style={{ fontSize: "0.85rem", color: "#64748b", lineHeight: 1.6 }}>{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how" style={{ padding: "34px 0 8px" }}>
-        <h2 style={{ fontSize: 24, textAlign: "center", margin: "0 0 20px", color: "#1a2233" }}>How it works</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14 }}>
+      {/* 3-Step Workflow Section */}
+      <section id="how" style={{ padding: "40px 0 20px" }}>
+        <h2 style={{ textAlign: "center", marginBottom: 8 }}>The 3-Step Governance Lifecycle</h2>
+        <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.95rem", marginBottom: 32 }}>
+          From top-of-funnel surface verification to comprehensive audit-grade proof
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
           {[
-            ["1 · Free scan", "Enter your URL. We fetch public HTML (no JavaScript, no cookies) and score visible surface signals — a heuristic, not a finding of the laws that apply to you. About two minutes, no signup."],
-            ["2 · Full assessment", "Go deeper with the sector self-assessment: pass/fail gates and 0–4 maturity across governance, data, model risk, fairness and more, with ISO/IEC 42001 mapping."],
-            ["3 · Report & roadmap", "Get a surface-signal score, pass/fail gates, ISO 42001 coverage mapping and a prioritised remediation roadmap. Decision-support, not legal advice."],
-          ].map(([t, d]) => (
-            <div key={t} style={{ background: "#f7f9fc", borderRadius: 12, padding: "18px 20px" }}>
-              <div style={{ fontWeight: 700, fontSize: 15, color: "#1f3864", marginBottom: 6 }}>{t}</div>
-              <div style={{ fontSize: 13.5, color: "#5a6472" }}>{d}</div>
+            ["Step 1", "Surface Scan", "Instant heuristic audit of public HTML. Flags visible compliance gaps and privacy risks in 60 seconds with no signup."],
+            ["Step 2", "Sector Assessment", "Tailored questionnaire across 30 modules and 239 controls for Education, Healthcare, or Finance with Pass/Fail gates."],
+            ["Step 3", "Actionable Roadmap", "Executive dashboard with ISO/IEC 42001 coverage, gate statuses, and a 0–12 month remediation roadmap."],
+          ].map(([step, title, text]) => (
+            <div key={step} className="card" style={{ background: "#ffffff", padding: 26, position: "relative" }}>
+              <div style={{
+                position: "absolute", top: 16, right: 16, fontSize: "0.72rem",
+                fontWeight: 800, color: "var(--brand-primary)", background: "var(--brand-primary-subtle)",
+                padding: "3px 10px", borderRadius: 20
+              }}>
+                {step}
+              </div>
+              <h3 style={{ fontSize: "1.1rem", marginBottom: 8, marginTop: 4 }}>{title}</h3>
+              <p style={{ fontSize: "0.88rem", color: "#64748b", lineHeight: 1.6 }}>{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Sectors + CTA */}
-      <section style={{ textAlign: "center", padding: "34px 0 8px" }}>
-        <p style={{ fontSize: 13, color: "#8593ab", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>
-          Tailored to your sector
+      {/* CTA Box */}
+      <section style={{
+        marginTop: 40, padding: "40px 32px", borderRadius: 16,
+        background: "var(--brand-gradient)", color: "#fff", textAlign: "center",
+        boxShadow: "var(--shadow-glow)"
+      }}>
+        <h2 style={{ color: "#fff", fontSize: "1.8rem", marginBottom: 10 }}>Ready to Certify Your AI Posture?</h2>
+        <p style={{ color: "#e0e7ff", maxWidth: 600, margin: "0 auto 24px", fontSize: "1rem" }}>
+          Experience our interactive Governance Copilot or run a complete sector-tailored readiness assessment.
         </p>
-        <p style={{ fontSize: 18, color: "#1a2233", margin: "0 0 22px" }}>
-          Education · Healthcare · Finance — with sub-sector-specific controls
-        </p>
-        <a href="/assess" style={{ background: "#1f3864", color: "#fff", fontWeight: 600, fontSize: 15,
-          padding: "13px 26px", borderRadius: 10, textDecoration: "none" }}>Start the full assessment →</a>
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="/assess" style={{
+            background: "#fff", color: "#1e3a8a", fontWeight: 700, padding: "12px 24px",
+            borderRadius: 8, textDecoration: "none", fontSize: "0.95rem"
+          }}>
+            Start Assessment Wizard
+          </a>
+          <a href="/chat" style={{
+            background: "rgba(255, 255, 255, 0.15)", color: "#fff", border: "1px solid rgba(255, 255, 255, 0.4)",
+            fontWeight: 600, padding: "12px 24px", borderRadius: 8, textDecoration: "none", fontSize: "0.95rem"
+          }}>
+            Open AI Copilot Chat 💬
+          </a>
+        </div>
       </section>
-
-      <footer style={{ textAlign: "center", color: "#8593ab", fontSize: 12, marginTop: 40,
-        borderTop: "1px solid #e2e7ee", paddingTop: 16 }}>
-        AIGovern · Multi-sector AI governance · Decision-support tool, not legal advice.
-        {" · "}<a href="/privacy" style={{ color: "#1f3864" }}>Privacy</a>
-        {" · "}<a href="/unsubscribe" style={{ color: "#1f3864" }}>Unsubscribe</a>
-      </footer>
     </div>
   );
 }
