@@ -12,12 +12,9 @@ const SUGGESTIONS = [
 ];
 
 export default function ChatPage() {
-  const [token, setToken] = useState(
-    typeof window !== "undefined" ? localStorage.getItem("token") : null
-  );
-  const [userName, setUserName] = useState(
-    typeof window !== "undefined" ? localStorage.getItem("userName") : null
-  );
+  const [mounted, setMounted] = useState(false);
+  const [token, setToken] = useState(null);
+  const [userName, setUserName] = useState(null);
 
   // Auth state
   const [authMode, setAuthMode] = useState("login");
@@ -33,6 +30,14 @@ export default function ChatPage() {
   const [isThinking, setIsThinking] = useState(false);
   const [sessionId, setSessionId] = useState(null);
   const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    const t = localStorage.getItem("token");
+    const u = localStorage.getItem("userName");
+    if (t) setToken(t);
+    if (u) setUserName(u);
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -130,6 +135,15 @@ export default function ChatPage() {
     } finally {
       setIsThinking(false);
     }
+  }
+
+  if (!mounted) {
+    return (
+      <div style={{ maxWidth: 440, margin: "80px auto", textAlign: "center", color: "#64748b" }}>
+        <div className="radar-sweep" style={{ margin: "0 auto 16px", width: 44, height: 44 }}></div>
+        <p style={{ fontSize: "0.9rem" }}>Loading Copilot...</p>
+      </div>
+    );
   }
 
   // If user is not authenticated, show modern auth card

@@ -83,11 +83,10 @@ function renderWizardBar(current) {
 }
 
 export default function Home() {
-  const [token, setToken] = useState(
-    typeof window !== "undefined" ? localStorage.getItem("token") : null);
-  const [userName, setUserName] = useState(
-    typeof window !== "undefined" ? localStorage.getItem("userName") : null);
-  const [step, setStep] = useState(token ? "home" : "auth");
+  const [mounted, setMounted] = useState(false);
+  const [token, setToken] = useState(null);
+  const [userName, setUserName] = useState(null);
+  const [step, setStep] = useState("auth");
   const [authMode, setAuthMode] = useState("login");
   const [authForm, setAuthForm] = useState({ email: "", full_name: "", password: "" });
   const [authError, setAuthError] = useState("");
@@ -119,6 +118,19 @@ export default function Home() {
   const tokenRef = useRef(token);
   tokenRef.current = token;
   const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
+
+  useEffect(() => {
+    const t = localStorage.getItem("token");
+    const u = localStorage.getItem("userName");
+    if (t) {
+      setToken(t);
+      tokenRef.current = t;
+      setStep("home");
+      loadAssessments(t);
+    }
+    if (u) setUserName(u);
+    setMounted(true);
+  }, []);
 
   function authHeaders(tok) {
     return { "Content-Type": "application/json", Authorization: `Bearer ${tok || tokenRef.current}` };
@@ -318,6 +330,15 @@ export default function Home() {
     if (!s) return "";
     try { return new Date(s.endsWith("Z") || s.includes("+") ? s : s + "Z").toLocaleString(); }
     catch { return s; }
+  }
+
+  if (!mounted) {
+    return (
+      <div style={{ maxWidth: 440, margin: "80px auto", textAlign: "center", color: "#64748b" }}>
+        <div className="radar-sweep" style={{ margin: "0 auto 16px", width: 44, height: 44 }}></div>
+        <p style={{ fontSize: "0.9rem" }}>Loading assessment...</p>
+      </div>
+    );
   }
 
   /* ---------------- Auth ---------------- */

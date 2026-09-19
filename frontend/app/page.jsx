@@ -93,7 +93,7 @@ export default function Home() {
       <div style={{ textAlign: "center", marginTop: 12 }}>
         <div className="urgency-pill">
           <span className="urgency-pulse"></span>
-          <span>
+          <span suppressHydrationWarning>
             <b>DPDP Act Enforcement:</b> 13 May 2027 — <b>{daysToEnforcement()} days remaining</b> for Indian fiduciaries
           </span>
         </div>
