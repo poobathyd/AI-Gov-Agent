@@ -8,24 +8,24 @@ An intelligent AI governance SaaS that extends the [AIGovern](https://github.com
 
 | Feature | Description |
 |---------|-------------|
-| 🎓💰🏥 **Sector Agents** | Specialized AI agents for Education, Healthcare, and Finance — each trained on sector-specific regulations |
-| 🔍 **AI-Enhanced Scanner** | LLM-powered website analysis augmenting the existing heuristic scanner |
-| 📄 **Evidence Analyzer** | Reads uploaded evidence files and suggests maturity scores with reasoning |
-| 💬 **Governance Copilot** | Conversational AI assistant for AI governance questions with cited sources |
-| 📜 **Regulatory Monitor** | Tracks DPDP, RBI, SEBI, UGC, CDSCO, MeitY updates and maps impact to controls |
-| 📊 **Full Assessment** | 30 modules, 239+ controls, gate/maturity scoring, ISO 42001 mapping, remediation roadmap |
+| **Sector Agents** | Specialized AI agents for Education, Healthcare, and Finance — each trained on sector-specific regulations |
+| **AI-Enhanced Scanner** | LLM-powered website analysis augmenting the existing heuristic scanner |
+| **Evidence Analyzer** | Reads uploaded evidence files and suggests maturity scores with reasoning |
+| **Governance Copilot** | Conversational AI assistant for AI governance questions with cited sources |
+| **Regulatory Monitor** | Tracks DPDP, RBI, SEBI, UGC, CDSCO, MeitY updates and maps impact to controls |
+| **Full Assessment** | 30 modules, 239+ controls, gate/maturity scoring, ISO 42001 mapping, remediation roadmap |
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  Frontend (Next.js 14)                                       │
-│  Scanner │ Assessment │ Chat Copilot │ Dashboard              │
+│  Scanner | Assessment | Chat Copilot | Dashboard             │
 └──────────────────────────┬──────────────────────────────────┘
                            │ REST + JWT
 ┌──────────────────────────┴──────────────────────────────────┐
 │  API Gateway (FastAPI)                                       │
-│  /api/scan │ /api/assessments │ /api/agents/*                │
+│  /api/scan | /api/assessments | /api/agents/*                │
 └──────────────────────────┬──────────────────────────────────┘
                            │
 ┌──────────────────────────┴──────────────────────────────────┐
@@ -42,7 +42,7 @@ An intelligent AI governance SaaS that extends the [AIGovern](https://github.com
                            │
 ┌──────────────────────────┴──────────────────────────────────┐
 │  Knowledge Layer                                             │
-│  ChromaDB (vectors) │ SQLite (data) │ Ollama (LLM)           │
+│  ChromaDB (vectors) | SQLite (data) | Ollama (LLM)           │
 │  Regulatory corpus: DPDP, RBI, SEBI, UGC, CDSCO, MeitY     │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -137,11 +137,11 @@ Copy `backend/.env.example` to `backend/.env`:
 ## Guardrails
 
 All AI agents enforce strict safety constraints:
-- ❌ Never says "certified", "DPDP ready", or "audit passed"
-- ❌ Never gives legal, medical, or financial advice
-- ✅ Always cites regulatory sources
-- ✅ Always includes disclaimer: *"Decision-support tool, not legal advice"*
-- ✅ Score suggestions are always for human review — never auto-scored
+- Never says "certified", "DPDP ready", or "audit passed"
+- Never gives legal, medical, or financial advice
+- Always cites regulatory sources
+- Always includes disclaimer: *"Decision-support tool, not legal advice"*
+- Score suggestions are always for human review — never auto-scored
 
 ## Regulatory Coverage
 
@@ -176,13 +176,13 @@ AI-Gov-Agent/
 │   │   │   └── corpus/            # Regulatory source texts
 │   │   ├── sectors/
 │   │   │   ├── base_agent.py      # Base sector agent
-│   │   │   ├── education_agent.py # 🎓 Education specialist
-│   │   │   ├── healthcare_agent.py# 🏥 Healthcare specialist
-│   │   │   └── finance_agent.py   # 💰 Finance specialist
+│   │   │   ├── education_agent.py # Education specialist
+│   │   │   ├── healthcare_agent.py# Healthcare specialist
+│   │   │   └── finance_agent.py   # Finance specialist
 │   │   └── capabilities/
-│   │       ├── scanner_agent.py   # 🔍 AI-enhanced scanner
-│   │       ├── evidence_agent.py  # 📄 Evidence analyzer
-│   │       └── regulatory_agent.py# 📜 Regulatory monitor
+│   │       ├── scanner_agent.py   # AI-enhanced scanner
+│   │       ├── evidence_agent.py  # Evidence analyzer
+│   │       └── regulatory_agent.py# Regulatory monitor
 │   ├── main.py                    # FastAPI application
 │   ├── models.py                  # SQLAlchemy models
 │   ├── scoring.py                 # Scoring engine
@@ -193,7 +193,7 @@ AI-Gov-Agent/
 │   ├── app/
 │   │   ├── page.jsx               # Scanner landing
 │   │   ├── assess/page.jsx        # Assessment wizard
-│   │   ├── chat/page.jsx          # 💬 Governance Copilot
+│   │   ├── chat/page.jsx          # Governance Copilot
 │   │   ├── privacy/page.jsx
 │   │   └── unsubscribe/page.jsx
 │   └── package.json
