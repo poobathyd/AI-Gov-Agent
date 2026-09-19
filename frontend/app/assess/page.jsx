@@ -8,6 +8,240 @@ import {
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
+/* ---------------------------------------------------------------------------
+   High-Definition Enterprise Vector SVG Icons (No Emojis)
+   --------------------------------------------------------------------------- */
+function IconTarget({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" fill={color} />
+    </svg>
+  );
+}
+
+function IconShieldCheck({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <polyline points="9 12 11 14 15 10" />
+    </svg>
+  );
+}
+
+function IconBalance({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v18" />
+      <path d="M6 8l6-3 6 3" />
+      <path d="M6 8L3 14h6L6 8z" />
+      <path d="M18 8l-3 6h6l-3-6z" />
+      <circle cx="12" cy="21" r="1" />
+    </svg>
+  );
+}
+
+function IconClipboardCheck({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+      <polyline points="9 14 11 16 15 12" />
+    </svg>
+  );
+}
+
+function IconPrinter({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <rect x="6" y="14" width="12" height="8" />
+    </svg>
+  );
+}
+
+function IconDownload({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
+function IconEdit({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </svg>
+  );
+}
+
+function IconAlertTriangle({ size = 20, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function IconPaperclip({ size = 14, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+    </svg>
+  );
+}
+
+function IconVerifiedSeal({ size = 24, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2l2.4 2.4 3.4-.4 1.3 3.1 3.2 1.2-.5 3.4 2 2.8-2 2.8.5 3.4-3.2 1.2-1.3 3.1-3.4-.4L12 22l-2.4-2.4-3.4.4-1.3-3.1-3.2-1.2.5-3.4-2-2.8 2-2.8-.5-3.4 3.2-1.2 1.3-3.1 3.4.4L12 2z" />
+      <polyline points="9 12 11 14 15 10" />
+    </svg>
+  );
+}
+
+function IconArrowRight({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </svg>
+  );
+}
+
+function IconArrowLeft({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  );
+}
+
+function IconPlus({ size = 16, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
+function IconCheck({ size = 14, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function IconCross({ size = 14, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
+function IconNetwork({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="6" height="6" rx="1" />
+      <rect x="16" y="2" width="6" height="6" rx="1" />
+      <rect x="9" y="16" width="6" height="6" rx="1" />
+      <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+      <line x1="12" y1="13" x2="12" y2="16" />
+    </svg>
+  );
+}
+
+function IconBarChart({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
+    </svg>
+  );
+}
+
+function IconAward({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="8" r="6" />
+      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+    </svg>
+  );
+}
+
+function IconClock({ size = 15, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
+function IconGears({ size = 15, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
+  );
+}
+
+function IconCompass({ size = 15, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </svg>
+  );
+}
+
+function IconHealthcare({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+    </svg>
+  );
+}
+
+function IconFinance({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="3" y1="21" x2="21" y2="21" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <polyline points="5 6 12 3 19 6" />
+      <line x1="4" y1="10" x2="4" y2="21" />
+      <line x1="20" y1="10" x2="20" y2="21" />
+      <line x1="8" y1="14" x2="8" y2="17" />
+      <line x1="12" y1="14" x2="12" y2="17" />
+      <line x1="16" y1="14" x2="16" y2="17" />
+    </svg>
+  );
+}
+
+function IconEducation({ size = 18, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </svg>
+  );
+}
+
 const SECTORS = ["Education", "Healthcare", "Finance"];  // Manufacturing to follow
 
 // Sector-specific profile fields. The label above the name input adapts per sector.
@@ -388,7 +622,15 @@ export default function Home() {
   /* ---------------- Home / resume ---------------- */
   if (step === "home") {
     const latestIncomplete = assessments.find((a) => !a.complete);
-    const sectorIcon = (s) => (s === "Healthcare" ? "🏥" : s === "Finance" ? "💰" : "🎓");
+    const sectorIcon = (s) => (
+      s === "Healthcare" ? (
+        <div className="category-icon-box emerald"><IconHealthcare size={20} color="#059669" /></div>
+      ) : s === "Finance" ? (
+        <div className="category-icon-box amber"><IconFinance size={20} color="#d97706" /></div>
+      ) : (
+        <div className="category-icon-box blue"><IconEducation size={20} color="#2563eb" /></div>
+      )
+    );
 
     return (
       <div className="animate-fade-in" style={{ maxWidth: 880, margin: "0 auto" }}>
@@ -441,7 +683,11 @@ export default function Home() {
 
           {assessments.length === 0 ? (
             <div style={{ textAlign: "center", padding: "40px 20px", background: "var(--bg-surface-subtle)", borderRadius: 12 }}>
-              <div style={{ fontSize: "2rem", marginBottom: 8 }}>📋</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
+                <div className="category-icon-box blue" style={{ width: 48, height: 48 }}>
+                  <IconClipboardCheck size={26} color="#2563eb" />
+                </div>
+              </div>
               <h3 style={{ fontSize: "1.1rem", marginBottom: 6 }}>No assessments created yet</h3>
               <p className="muted" style={{ marginBottom: 18 }}>
                 Configure your institution profile to generate a tailored audit checklist.
@@ -457,10 +703,7 @@ export default function Home() {
                 return (
                   <li key={a.id}>
                     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                      <div style={{
-                        width: 40, height: 40, borderRadius: 8, background: "var(--bg-surface-subtle)",
-                        display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20
-                      }}>
+                      <div style={{ flexShrink: 0 }}>
                         {sectorIcon(a.sector)}
                       </div>
                       <div>
@@ -496,9 +739,10 @@ export default function Home() {
                         className="btn-gradient"
                         onClick={() => viewReport(a.id)}
                         disabled={busy}
-                        style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+                        style={{ padding: "8px 16px", fontSize: "0.86rem", display: "inline-flex", alignItems: "center", gap: 6 }}
                       >
-                        View Report 📊
+                        <IconClipboardCheck size={16} />
+                        <span>View Report</span>
                       </button>
                     </div>
                   </li>
@@ -593,8 +837,18 @@ export default function Home() {
             </h1>
             <div>
               {saveState === "pending" && <span className="savestatus pending">● Auto-saving…</span>}
-              {saveState === "saved" && <span className="savestatus">✓ All changes saved</span>}
-              {saveState === "error" && <span className="savestatus" style={{ color: "#c62828" }}>⚠ Save error</span>}
+              {saveState === "saved" && (
+                <span className="savestatus" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <IconCheck size={14} color="#059669" />
+                  <span>All changes saved</span>
+                </span>
+              )}
+              {saveState === "error" && (
+                <span className="savestatus" style={{ color: "#c62828", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <IconAlertTriangle size={14} color="#dc2626" />
+                  <span>Save error</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -649,8 +903,9 @@ export default function Home() {
                           </button>))}
                   </div>
                   {q.qtype === "Gate" && answers[q.qid] === "NA" && !(comments[q.qid] || "").trim() && (
-                    <p className="warnnote" style={{ color: "var(--status-warn)", marginTop: 6, fontSize: "0.8rem" }}>
-                      ⚠ NA selection requires a documented rationale below.
+                    <p className="warnnote" style={{ color: "var(--status-warn)", marginTop: 6, fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 6 }}>
+                      <IconAlertTriangle size={14} color="var(--status-warn)" />
+                      <span>NA selection requires a documented rationale below.</span>
                     </p>
                   )}
                   <textarea className="qcomment"
@@ -660,20 +915,26 @@ export default function Home() {
                     value={comments[q.qid] || ""}
                     onChange={(e) => setComment(q.qid, e.target.value)} />
                   <div className="qmeta" style={{ marginTop: 8 }}>
-                    <label className="qfile" style={{ margin: 0 }}>
-                      📎 Upload Evidence (PDF, PNG, JPG max 5MB)
+                    <label className="qfile" style={{ margin: 0, display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <IconPaperclip size={14} />
+                      <span>Upload Evidence (PDF, PNG, JPG max 5MB)</span>
                       <input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadEvidence(q.qid, f); e.target.value = ""; }} />
                     </label>
-                    {evidenceMeta[q.qid]?.name && <span style={{ fontSize: "0.8rem", color: "var(--brand-primary)", fontWeight: 600 }}>✓ {evidenceMeta[q.qid].name}</span>}
+                    {evidenceMeta[q.qid]?.name && (
+                      <span style={{ fontSize: "0.8rem", color: "var(--brand-primary)", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <IconCheck size={14} color="var(--brand-primary)" /> {evidenceMeta[q.qid].name}
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}
             </section>
           ))}
           <div style={{ textAlign: "center", paddingTop: 16 }}>
-            <button className="btn-gradient" style={{ padding: "14px 36px", fontSize: "1rem" }} disabled={busy} onClick={submitAnswers}>
-              {busy ? "Scoring Assessment…" : "Generate Audit Report & Roadmap →"}
+            <button className="btn-gradient" style={{ padding: "14px 36px", fontSize: "1rem", display: "inline-flex", alignItems: "center", gap: 8 }} disabled={busy} onClick={submitAnswers}>
+              <span>{busy ? "Scoring Assessment…" : "Generate Audit Report & Roadmap"}</span>
+              {!busy && <IconArrowRight size={18} />}
             </button>
           </div>
         </div>
@@ -786,14 +1047,17 @@ export default function Home() {
           </div>
 
           <div className="report-actions-bar">
-            <button className="btn-report-action primary" onClick={() => window.print()} title="Print or save as PDF">
-              🖨️ Export PDF / Print
+            <button className="btn-report-action primary" onClick={() => window.print()} title="Print or save as PDF" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <IconPrinter size={16} />
+              <span>Export PDF / Print</span>
             </button>
-            <button className="btn-report-action" onClick={downloadJsonReport} title="Download structured audit report data">
-              📥 Download JSON
+            <button className="btn-report-action" onClick={downloadJsonReport} title="Download structured audit report data" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <IconDownload size={16} />
+              <span>Download JSON</span>
             </button>
-            <button className="btn-report-action" onClick={() => setStep("questions")} title="Review or update control answers">
-              ✏️ Edit Controls
+            <button className="btn-report-action" onClick={() => setStep("questions")} title="Review or update control answers" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <IconEdit size={16} />
+              <span>Edit Controls</span>
             </button>
           </div>
         </div>
@@ -802,7 +1066,9 @@ export default function Home() {
       {/* Statutory Capping Alert Banner (if gates failed) */}
       {!report.compliant && (
         <div className="report-alert-card">
-          <div className="report-alert-icon">⚠</div>
+          <div className="report-alert-icon">
+            <IconAlertTriangle size={24} color="#dc2626" />
+          </div>
           <div className="report-alert-content">
             <h3>Statutory Rating Cap in Effect: Mandatory Legal Gates Pending</h3>
             <p>
@@ -819,7 +1085,9 @@ export default function Home() {
         <div className="report-kpi-card">
           <div className="report-kpi-label">
             <span>Overall Maturity</span>
-            <span style={{ fontSize: "1rem" }}>🎯</span>
+            <div className="category-icon-box blue">
+              <IconTarget size={18} color="#2563eb" />
+            </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, margin: "6px 0" }}>
             <div style={{ position: "relative", width: 72, height: 72, flexShrink: 0 }}>
@@ -858,7 +1126,9 @@ export default function Home() {
         <div className="report-kpi-card">
           <div className="report-kpi-label">
             <span>Rating Band</span>
-            <span style={{ fontSize: "1rem" }}>🏆</span>
+            <div className="category-icon-box emerald">
+              <IconAward size={18} color={report.compliant ? "#059669" : "#dc2626"} />
+            </div>
           </div>
           <div>
             <div className="report-kpi-value" style={{ color: report.compliant ? "var(--brand-primary)" : "#ef4444" }}>
@@ -868,8 +1138,18 @@ export default function Home() {
               {report.compliant ? "Fully uncapped rating" : "Statutory cap active"}
             </div>
           </div>
-          <div className={`report-kpi-badge ${report.compliant ? "success" : "danger"}`}>
-            {report.compliant ? "✓ Compliant Band" : `⚠ Capped (${report.gates_failed} gates)`}
+          <div className={`report-kpi-badge ${report.compliant ? "success" : "danger"}`} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            {report.compliant ? (
+              <>
+                <IconCheck size={12} color="#059669" />
+                <span>Compliant Band</span>
+              </>
+            ) : (
+              <>
+                <IconAlertTriangle size={12} color="#dc2626" />
+                <span>Capped ({report.gates_failed} gates)</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -877,7 +1157,9 @@ export default function Home() {
         <div className="report-kpi-card">
           <div className="report-kpi-label">
             <span>Mandatory Legal Gates</span>
-            <span style={{ fontSize: "1rem" }}>⚖️</span>
+            <div className="category-icon-box amber">
+              <IconBalance size={18} color={report.gates_failed === 0 ? "#059669" : "#d97706"} />
+            </div>
           </div>
           <div>
             <div className="report-kpi-value" style={{ color: report.gates_failed === 0 ? "var(--status-pass)" : "var(--status-fail)" }}>
@@ -904,7 +1186,9 @@ export default function Home() {
         <div className="report-kpi-card">
           <div className="report-kpi-label">
             <span>Audit Scope & Evidence</span>
-            <span style={{ fontSize: "1rem" }}>📋</span>
+            <div className="category-icon-box indigo">
+              <IconClipboardCheck size={18} color="#4f46e5" />
+            </div>
           </div>
           <div>
             <div className="report-kpi-value">
@@ -914,8 +1198,18 @@ export default function Home() {
               Evaluated Control Modules
             </div>
           </div>
-          <div className={`report-kpi-badge ${(report.maturity_unanswered || 0) === 0 ? "success" : "warning"}`}>
-            {(report.maturity_unanswered || 0) === 0 ? "✓ 100% Evaluated" : `⚠ ${report.maturity_unanswered} Unanswered`}
+          <div className={`report-kpi-badge ${(report.maturity_unanswered || 0) === 0 ? "success" : "warning"}`} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            {(report.maturity_unanswered || 0) === 0 ? (
+              <>
+                <IconCheck size={12} color="#059669" />
+                <span>100% Evaluated</span>
+              </>
+            ) : (
+              <>
+                <IconAlertTriangle size={12} color="#d97706" />
+                <span>{report.maturity_unanswered} Unanswered</span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -1041,8 +1335,20 @@ export default function Home() {
                 <div className="gate-top-row">
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span className="gate-qid-badge">{g.qid}</span>
-                    <span className={`chip ${statusClass === "pass" ? "pass" : statusClass === "fail" ? "fail" : ""}`}>
-                      {statusClass === "pass" ? "✓ PASS" : statusClass === "fail" ? "✕ FAIL" : "○ N/A"}
+                    <span className={`chip ${statusClass === "pass" ? "pass" : statusClass === "fail" ? "fail" : ""}`} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      {statusClass === "pass" ? (
+                        <>
+                          <IconCheck size={12} color="#059669" />
+                          <span>PASS</span>
+                        </>
+                      ) : statusClass === "fail" ? (
+                        <>
+                          <IconCross size={12} color="#dc2626" />
+                          <span>FAIL</span>
+                        </>
+                      ) : (
+                        <span>N/A</span>
+                      )}
                     </span>
                   </div>
                   {g.answered_at && (
@@ -1142,7 +1448,9 @@ export default function Home() {
       {/* Formal Audit Sign-off & Verification Footer */}
       <div className="audit-signoff-box">
         <div className="audit-seal-group">
-          <div className="audit-seal-icon">✓</div>
+          <div className="audit-seal-icon" style={{ background: "rgba(37,99,235,0.08)", color: "#2563eb", border: "1px solid rgba(37,99,235,0.2)" }}>
+            <IconVerifiedSeal size={22} color="#2563eb" />
+          </div>
           <div className="audit-seal-info">
             <div><b>AIGOVERN VERIFIED ASSESSMENT REPORT</b></div>
             <div>Integrity Hash: <code>{`AIG-${(report.institution || "INST").replace(/[^a-zA-Z0-9]/g, "").substring(0, 4).toUpperCase()}-${(aid || 101).toString(16).toUpperCase()}`}</code></div>
@@ -1151,8 +1459,9 @@ export default function Home() {
         </div>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button className="btn-secondary" onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
-            ← Back to Assessments
+          <button className="btn-secondary" onClick={() => { setStep("home"); setReport(null); loadAssessments(); }} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <IconArrowLeft size={16} />
+            <span>Back to Assessments</span>
           </button>
           <button
             className="btn-gradient"
@@ -1164,8 +1473,10 @@ export default function Home() {
               setReport(null);
               setAid(null);
             }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            + Start New Assessment
+            <IconPlus size={16} />
+            <span>Start New Assessment</span>
           </button>
         </div>
       </div>

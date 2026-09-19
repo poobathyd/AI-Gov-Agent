@@ -57,8 +57,13 @@ export default function RootLayout({ children }) {
               <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff", fontWeight: 700, fontSize: "1.1rem", marginBottom: 12 }}>
                 <span style={{
                   width: 24, height: 24, borderRadius: 6, background: "var(--brand-gradient)",
-                  display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13
-                }}>🛡️</span>
+                  display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#fff"
+                }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
                 AIGovern SaaS
               </div>
               <p style={{ fontSize: "0.82rem", color: "#64748b", lineHeight: 1.6 }}>
