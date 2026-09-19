@@ -54,11 +54,30 @@ class LLMProvider(abc.ABC):
 class OllamaProvider(LLMProvider):
     """Local LLM provider using Ollama."""
     
-    def __init__(self, model: str = "llama3", embedding_model: str = "nomic-embed-text"):
+    def __init__(self, model: str = "llama3.2", embedding_model: str = "nomic-embed-text"):
         if ollama is None:
             raise ImportError("ollama package is not installed.")
         self.model = model
         self.embedding_model = embedding_model
+
+        # Auto-resolve model tag against installed models in Ollama
+        try:
+            available = [m.model for m in ollama.list().models]
+            if available:
+                if self.model not in available:
+                    matched = False
+                    for a in available:
+                        base_a = a.split(":")[0]
+                        base_m = self.model.split(":")[0]
+                        if a.startswith(self.model) or self.model.startswith(base_a) or base_m in base_a:
+                            self.model = a
+                            matched = True
+                            break
+                    if not matched:
+                        self.model = available[0]
+            logger.info(f"[Ollama] Active model resolved: {self.model}")
+        except Exception as e:
+            logger.warning(f"[Ollama] Could not query model list: {e}")
 
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> str:
         start_time = time.time()
@@ -75,10 +94,13 @@ class OllamaProvider(LLMProvider):
             logger.error(f"[Ollama] generate failed: {e}")
             raise LLMGenerationError(f"Ollama generation failed: {e}") from e
 
-    def chat(self, messages: List[Dict[str, str]]) -> str:
+    def chat(self, messages: List[Dict[str, str]], options: Optional[Dict[str, Any]] = None) -> str:
         start_time = time.time()
         try:
-            response = ollama.chat(model=self.model, messages=messages)
+            chat_opts: Dict[str, Any] = {"num_predict": 300, "temperature": 0.2}
+            if options:
+                chat_opts.update(options)
+            response = ollama.chat(model=self.model, messages=messages, options=chat_opts)
             latency = time.time() - start_time
             content = response.get("message", {}).get("content", "")
             tokens = self.count_tokens(content)
@@ -176,12 +198,13 @@ def get_provider(config: Optional[Dict[str, Any]] = None) -> LLMProvider:
     config = config or {}
     use_cloud = config.get("use_cloud", False)
     openai_key = config.get("openai_api_key")
+    model_name = config.get("llm_model") or os.getenv("LLM_MODEL", "llama3.2")
     
     ollama_provider = None
     try:
-        ollama_provider = OllamaProvider()
-    except ImportError:
-        logger.warning("Ollama not installed.")
+        ollama_provider = OllamaProvider(model=model_name)
+    except Exception as e:
+        logger.warning(f"Ollama not initialized: {e}")
 
     openai_provider = None
     if use_cloud and openai_key:
