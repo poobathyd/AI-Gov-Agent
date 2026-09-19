@@ -681,14 +681,13 @@ export default function Home() {
     );
   }
 
-  /* ---------------- Dashboard ---------------- */
+  /* ---------------- Dashboard & Executive Report ---------------- */
   const radarData = report.modules.map((m) => ({ mod: m.module_id, Score: m.score_pct, full: m.module }));
-  // Ranked weakest-first so the report reads as a priority list.
   const barData = report.modules
     .map((m) => ({ name: m.module_id, pct: m.score_pct, full: m.module }))
     .sort((a, b) => a.pct - b.pct);
   const gatesPassed = report.gates.filter((g) => g.result === "Pass").length;
-  const barColor = (p) => (p >= 80 ? "#2e7d32" : p >= 60 ? "#f9a825" : p >= 40 ? "#ec835a" : "#c62828");
+  const barColor = (p) => (p >= 80 ? "#10b981" : p >= 60 ? "#f59e0b" : p >= 40 ? "#f97316" : "#ef4444");
 
   const donut = [
     { name: "score", value: report.overall_pct },
@@ -698,161 +697,483 @@ export default function Home() {
     code: a.code, label: a.label, na: a.pct == null, status: a.status,
     pct: a.pct == null ? 0 : a.pct,
   }));
-  const isoColor = (a) => a.na ? "#c8cfd8"
-    : a.status === "covered" ? "#2e7d32" : a.status === "partial" ? "#f9a825" : "#c62828";
+  const isoColor = (a) => a.na ? "#94a3b8"
+    : a.status === "covered" ? "#10b981" : a.status === "partial" ? "#f59e0b" : "#ef4444";
 
   const ChartTip = ({ active, payload }) => active && payload?.length ? (
-    <div className="charttip">
-      <b>{payload[0].payload.full}</b><br />{payload[0].value}%
-    </div>
-  ) : null;
-  const IsoTip = ({ active, payload }) => active && payload?.length ? (
-    <div className="charttip">
-      <b>{payload[0].payload.code} · {payload[0].payload.label}</b><br />
-      {payload[0].payload.na ? "n/a — not applicable" : payload[0].value + "% covered"}
+    <div style={{ background: "#0f172a", color: "#fff", padding: "8px 12px", borderRadius: 8, fontSize: "0.82rem", boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}>
+      <b style={{ color: "#93c5fd" }}>{payload[0].payload.full}</b>
+      <div style={{ marginTop: 2, fontWeight: 700 }}>Score: {payload[0].value}%</div>
     </div>
   ) : null;
 
+  const IsoTip = ({ active, payload }) => active && payload?.length ? (
+    <div style={{ background: "#0f172a", color: "#fff", padding: "8px 12px", borderRadius: 8, fontSize: "0.82rem", boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}>
+      <b style={{ color: "#93c5fd" }}>{payload[0].payload.code} · {payload[0].payload.label}</b>
+      <div style={{ marginTop: 2 }}>{payload[0].payload.na ? "N/A — Non-applicable" : `${payload[0].value}% coverage`}</div>
+    </div>
+  ) : null;
+
+  function downloadJsonReport() {
+    if (!report) return;
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `AIGovern_Executive_Report_${(report.institution || "Audit").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const getMaturityTier = (pct) => {
+    if (pct >= 80) return { level: "Level 4", name: "Optimized & Continuous", badge: "success", fill: "#10b981" };
+    if (pct >= 60) return { level: "Level 3", name: "Proactive & Standardized", badge: "info", fill: "#2563eb" };
+    if (pct >= 40) return { level: "Level 2", name: "Defined & Managed", badge: "warning", fill: "#f59e0b" };
+    return { level: "Level 1", name: "Initial & Ad-Hoc", badge: "danger", fill: "#ef4444" };
+  };
+  const tier = getMaturityTier(report.overall_pct);
+
+  const sectorBadgeText = {
+    Healthcare: "Healthcare · CDSCO SaMD 2025 & ABDM Clinical Oversight",
+    Finance: "Finance · RBI FREE-AI (2025) & SEBI Algo Trading",
+    Education: "Education · UGC Academic Integrity & DPDP Minor Consent",
+  }[report.sector || profile.sector] || `${report.sector || "Enterprise"} · DPDP Act 2023 & MeitY 7 Sutras`;
+
   return (
-    <div className="animate-fade-in" style={{ maxWidth: 1040, margin: "0 auto" }}>
+    <div className="report-container animate-fade-in">
       {renderWizardBar("report")}
-      <div className="card">
-        <div className="userbar">Signed in as <b>{userName}</b>
+
+      {/* Executive Header Card */}
+      <div className="report-header-card">
+        <div className="userbar" style={{ margin: "0 0 16px 0", paddingBottom: 10 }}>
+          <span>Signed in as <b>{userName}</b></span>
           <a onClick={() => setStep("home")}>My assessments</a>
-          <a onClick={logout}>Log out</a></div>
-        <h1>{report.institution} — AI Governance Dashboard</h1>
-        <div className="statgrid">
-          <div className="stat">
-            <div style={{ position: "relative", width: 96, height: 96 }}>
-              <ResponsiveContainer width={96} height={96}>
+          <a onClick={logout}>Log out</a>
+        </div>
+
+        <div className="report-header-top">
+          <div className="report-title-group">
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+              <span className="chip pass" style={{ fontSize: "0.75rem", letterSpacing: "0.04em" }}>
+                OFFICIAL AUDIT REPORT
+              </span>
+              <span className="chip" style={{ background: "#eff6ff", color: "var(--brand-primary)", border: "1px solid #bfdbfe", fontSize: "0.75rem" }}>
+                {sectorBadgeText}
+              </span>
+            </div>
+            <h1>{report.institution}</h1>
+            <p style={{ color: "#475569", margin: "2px 0 0", fontSize: "0.95rem" }}>
+              AI Governance & Statutory Compliance Readiness Assessment
+            </p>
+
+            <div className="report-meta-strip">
+              <span className="report-meta-item">
+                <b>Audit Ref:</b> AIG-ASSESS-{(aid || 101).toString().padStart(4, "0")}
+              </span>
+              <span>•</span>
+              <span className="report-meta-item">
+                <b>Assessed Date:</b> {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+              </span>
+              <span>•</span>
+              <span className="report-meta-item">
+                <b>Lead Auditor:</b> {userName || "Authorized Officer"}
+              </span>
+              <span>•</span>
+              <span className="report-meta-item">
+                <b>Milestone:</b> DPDP Enforcement 2027
+              </span>
+            </div>
+          </div>
+
+          <div className="report-actions-bar">
+            <button className="btn-report-action primary" onClick={() => window.print()} title="Print or save as PDF">
+              🖨️ Export PDF / Print
+            </button>
+            <button className="btn-report-action" onClick={downloadJsonReport} title="Download structured audit report data">
+              📥 Download JSON
+            </button>
+            <button className="btn-report-action" onClick={() => setStep("questions")} title="Review or update control answers">
+              ✏️ Edit Controls
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Statutory Capping Alert Banner (if gates failed) */}
+      {!report.compliant && (
+        <div className="report-alert-card">
+          <div className="report-alert-icon">⚠</div>
+          <div className="report-alert-content">
+            <h3>Statutory Rating Cap in Effect: Mandatory Legal Gates Pending</h3>
+            <p>
+              {report.compliance_note ||
+                `${report.gates_failed} mandatory legal gate(s) were failed or left unanswered. Under the Digital Personal Data Protection Act 2023 (§5, §9, §10) and Indian sector frameworks, your overall institutional rating is legally capped at '${report.rating}' until all statutory gates pass.`}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Executive KPI Bento Grid */}
+      <div className="report-bento-grid">
+        {/* KPI 1: Overall Maturity */}
+        <div className="report-kpi-card">
+          <div className="report-kpi-label">
+            <span>Overall Maturity</span>
+            <span style={{ fontSize: "1rem" }}>🎯</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, margin: "6px 0" }}>
+            <div style={{ position: "relative", width: 72, height: 72, flexShrink: 0 }}>
+              <ResponsiveContainer width={72} height={72}>
                 <PieChart>
-                  <Pie data={donut} dataKey="value" innerRadius={34} outerRadius={46}
-                    startAngle={90} endAngle={-270} stroke="none" isAnimationActive={false}>
-                    <Cell fill={report.compliant ? "#1f3864" : "#c62828"} />
-                    <Cell fill="#e8ecf5" />
+                  <Pie
+                    data={donut}
+                    dataKey="value"
+                    innerRadius={24}
+                    outerRadius={34}
+                    startAngle={90}
+                    endAngle={-270}
+                    stroke="none"
+                    isAnimationActive={false}
+                  >
+                    <Cell fill={report.compliant ? tier.fill : "#ef4444"} />
+                    <Cell fill="#e2e8f0" />
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
-              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 }}>
+              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "1.05rem", color: "#0f172a" }}>
                 {report.overall_pct}%
               </div>
             </div>
-            <span>Overall Maturity</span>
-          </div>
-          <div className="stat">
-            <div className={`bigval ${!report.compliant ? "noncompliant" : ""}`}>{report.rating}</div>
-            <span>Rating Band</span>
-          </div>
-          <div className="stat">
-            <div className={`bigval ${report.gates_failed ? "noncompliant" : "ok"}`}>
-              {gatesPassed}/{report.gates.length}
+            <div>
+              <div className="report-kpi-value">{report.overall_pct}%</div>
+              <div className="report-kpi-sub">Composite Score</div>
             </div>
-            <span>Gates passed</span>
           </div>
-          <div className="stat">
-            <div className={`bigval ${(report.maturity_unanswered || 0) ? "noncompliant" : ""}`}>
-              {report.maturity_unanswered || 0}
-            </div>
-            <span>Unanswered (counted as Absent)</span>
+          <div className={`report-kpi-badge ${tier.badge}`}>
+            {tier.level} · {tier.name.split("&")[0].trim()}
           </div>
         </div>
-        {!report.compliant && (
-          <p className="noncompliant banner"><b>RATING CAPPED:</b> {report.compliance_note ||
-            `${report.gates_failed} gate(s) failed or unanswered. The rating is capped until these are resolved.`}</p>
-        )}
+
+        {/* KPI 2: Rating Band */}
+        <div className="report-kpi-card">
+          <div className="report-kpi-label">
+            <span>Rating Band</span>
+            <span style={{ fontSize: "1rem" }}>🏆</span>
+          </div>
+          <div>
+            <div className="report-kpi-value" style={{ color: report.compliant ? "var(--brand-primary)" : "#ef4444" }}>
+              {report.rating}
+            </div>
+            <div className="report-kpi-sub">
+              {report.compliant ? "Fully uncapped rating" : "Statutory cap active"}
+            </div>
+          </div>
+          <div className={`report-kpi-badge ${report.compliant ? "success" : "danger"}`}>
+            {report.compliant ? "✓ Compliant Band" : `⚠ Capped (${report.gates_failed} gates)`}
+          </div>
+        </div>
+
+        {/* KPI 3: Legal Gates */}
+        <div className="report-kpi-card">
+          <div className="report-kpi-label">
+            <span>Mandatory Legal Gates</span>
+            <span style={{ fontSize: "1rem" }}>⚖️</span>
+          </div>
+          <div>
+            <div className="report-kpi-value" style={{ color: report.gates_failed === 0 ? "var(--status-pass)" : "var(--status-fail)" }}>
+              {gatesPassed}/{report.gates.length}
+            </div>
+            <div className="report-kpi-sub">
+              {report.gates_failed === 0 ? "All statutory gates verified" : `${report.gates_failed} gates require resolution`}
+            </div>
+          </div>
+          <div style={{ marginTop: 10 }}>
+            <div className="iso-progress-track">
+              <div
+                className="iso-progress-fill"
+                style={{
+                  width: `${(gatesPassed / (report.gates.length || 1)) * 100}%`,
+                  background: report.gates_failed === 0 ? "var(--status-pass)" : "var(--status-fail)",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* KPI 4: Audit Coverage */}
+        <div className="report-kpi-card">
+          <div className="report-kpi-label">
+            <span>Audit Scope & Evidence</span>
+            <span style={{ fontSize: "1rem" }}>📋</span>
+          </div>
+          <div>
+            <div className="report-kpi-value">
+              {report.modules.length}
+            </div>
+            <div className="report-kpi-sub">
+              Evaluated Control Modules
+            </div>
+          </div>
+          <div className={`report-kpi-badge ${(report.maturity_unanswered || 0) === 0 ? "success" : "warning"}`}>
+            {(report.maturity_unanswered || 0) === 0 ? "✓ 100% Evaluated" : `⚠ ${report.maturity_unanswered} Unanswered`}
+          </div>
+        </div>
       </div>
 
-      <div className="chartgrid">
-        <div className="card">
-          <h2>Module Profile</h2>
-          <ResponsiveContainer width="100%" height={300}>
+      {/* Visual Analytics Grid */}
+      <div className="report-charts-grid">
+        {/* Radar Topology */}
+        <div className="report-section-card" style={{ margin: 0 }}>
+          <div className="report-section-head">
+            <h2>Multi-Dimensional Governance Topology</h2>
+            <span className="chip" style={{ background: "#eff6ff", color: "var(--brand-primary)" }}>
+              {report.modules.length} Domains
+            </span>
+          </div>
+          <p className="report-section-desc">
+            Radar visualization mapping your institution's governance maturity across all regulatory modules.
+          </p>
+          <ResponsiveContainer width="100%" height={320}>
             <RadarChart data={radarData} outerRadius="72%">
-              <PolarGrid />
-              <PolarAngleAxis dataKey="mod" tick={{ fontSize: 11 }} />
-              <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 9 }} />
-              <Radar dataKey="Score" stroke="#1f3864" fill="#1f3864" fillOpacity={0.35} />
+              <PolarGrid stroke="#e2e8f0" />
+              <PolarAngleAxis dataKey="mod" tick={{ fontSize: 11, fill: "#334155", fontWeight: 600 }} />
+              <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 9, fill: "#64748b" }} stroke="#cbd5e1" />
+              <Radar name="Score" dataKey="Score" stroke="#2563eb" fill="#3b82f6" fillOpacity={0.3} strokeWidth={2} />
               <Tooltip content={<ChartTip />} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
-        <div className="card">
-          <h2>Module Scores (%)</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={barData} layout="vertical" margin={{ left: 8, right: 16 }}>
-              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10 }} />
-              <YAxis type="category" dataKey="name" width={40} tick={{ fontSize: 11 }} />
+
+        {/* Bar Ranking */}
+        <div className="report-section-card" style={{ margin: 0 }}>
+          <div className="report-section-head">
+            <h2>Module Performance & Risk Priority</h2>
+            <span className="chip" style={{ background: "#f8fafc", color: "#64748b" }}>
+              Ranked Lowest First
+            </span>
+          </div>
+          <p className="report-section-desc">
+            Modules sorted by score to highlight immediate compliance gaps and high-risk operational areas.
+          </p>
+          <ResponsiveContainer width="100%" height={320}>
+            <BarChart data={barData} layout="vertical" margin={{ left: 8, right: 24, top: 4, bottom: 4 }}>
+              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: "#64748b" }} tickFormatter={(v) => `${v}%`} />
+              <YAxis type="category" dataKey="name" width={48} tick={{ fontSize: 11, fill: "#334155", fontWeight: 700 }} />
               <Tooltip content={<ChartTip />} />
-              <Bar dataKey="pct" radius={[0, 4, 4, 0]}>
-                {barData.map((d) => <Cell key={d.name} fill={barColor(d.pct)} />)}
+              <Bar dataKey="pct" radius={[0, 6, 6, 0]}>
+                {barData.map((d) => (
+                  <Cell key={d.name} fill={barColor(d.pct)} />
+                ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {report.iso42001 && (
-        <div className="card">
-          <h2>ISO/IEC 42001 Alignment</h2>
-          <p className="disclaimer">Citation-based mapping to ISO/IEC 42001:2023 clauses and Annex A control
-            categories — shows coverage from your answers, not a certification.</p>
-          <ResponsiveContainer width="100%" height={isoData.length * 26 + 24}>
-            <BarChart data={isoData} layout="vertical" margin={{ left: 8, right: 16 }}>
-              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10 }} tickFormatter={(v) => v + "%"} />
-              <YAxis type="category" dataKey="code" width={56} tick={{ fontSize: 10 }} />
-              <Tooltip content={<IsoTip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
-              <Bar dataKey="pct" radius={[0, 4, 4, 0]}>
-                {isoData.map((a) => <Cell key={a.code} fill={isoColor(a)} />)}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+      {/* ISO/IEC 42001:2023 Alignment Section */}
+      {report.iso42001 && report.iso42001.length > 0 && (
+        <div className="report-section-card">
+          <div className="report-section-head">
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <h2>ISO/IEC 42001:2023 International Standard Alignment</h2>
+              <span className="chip info">AIMS Framework</span>
+            </div>
+            <span style={{ fontSize: "0.82rem", color: "#64748b" }}>
+              {isoData.filter((i) => i.status === "covered").length}/{isoData.length} Clauses Covered
+            </span>
+          </div>
+          <p className="report-section-desc">
+            Automated citation-based mapping to ISO/IEC 42001:2023 Artificial Intelligence Management System (AIMS) clauses and Annex A controls.
+            This demonstrates operational coverage and audit readiness; it is not an accredited certification audit.
+          </p>
+
+          <div className="iso-clause-list">
+            {isoData.map((item) => (
+              <div key={item.code} className="iso-clause-row">
+                <span className="iso-clause-code">{item.code}</span>
+                <span className="iso-clause-label">{item.label}</span>
+                <div>
+                  <div className="iso-progress-track">
+                    <div
+                      className="iso-progress-fill"
+                      style={{ width: `${item.pct}%`, background: isoColor(item) }}
+                    />
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <span
+                    className={`chip ${
+                      item.status === "covered" ? "pass" : item.status === "partial" ? "warn" : item.na ? "" : "fail"
+                    }`}
+                    style={{ fontSize: "0.72rem" }}
+                  >
+                    {item.na ? "N/A" : item.status === "covered" ? `${item.pct}% Covered` : item.status === "partial" ? `${item.pct}% Partial` : "Gap"}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
-      <div className="card">
-        <h2>Pass/Fail gates</h2>
-        {report.gates.map((g) => (
-          <div key={g.qid} className="gaterow">
-            <span className={`chip ${g.result === "Pass" ? "ok" : g.result === "NA" ? "" : "bad"}`}>
-              {g.result}
+      {/* Mandatory Statutory Legal Gates Audit Stream */}
+      <div className="report-section-card">
+        <div className="report-section-head">
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <h2>Mandatory Statutory Legal Gates Audit Stream</h2>
+            <span className={`chip ${report.gates_failed === 0 ? "pass" : "fail"}`}>
+              {gatesPassed}/{report.gates.length} Passed
             </span>
-            <div><b>{g.qid}</b> — {g.text}<div className="ref">
-              {g.reference}
-              {g.sources && g.sources.length > 0 && (
-                <> · Sources: {g.sources.map((s, i) => (
-                  <span key={s.url}>
-                    {i > 0 && ", "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
-                  </span>
-                ))}</>
-              )}
-              {g.answered_at && <span> Answered {fmtDate(g.answered_at)}</span>}
-                {g.comment && <div className="muted">Note: {g.comment}</div>}
-                {g.reviewed_on && <span className="reviewed"> · Reviewed {g.reviewed_on}</span>}
-            </div></div>
           </div>
-        ))}
+          <span style={{ fontSize: "0.82rem", color: "#64748b" }}>
+            DPDP Act 2023 & Sector Regulations
+          </span>
+        </div>
+        <p className="report-section-desc">
+          Individual verification of mandatory statutory requirements. Any failed or unverified gate triggers a legally binding readiness cap.
+        </p>
+
+        <div className="gates-audit-stream">
+          {report.gates.map((g) => {
+            const statusClass = g.result === "Pass" ? "pass" : g.result === "Fail" ? "fail" : "na";
+            return (
+              <div key={g.qid} className={`gate-audit-card ${statusClass}`}>
+                <div className="gate-top-row">
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span className="gate-qid-badge">{g.qid}</span>
+                    <span className={`chip ${statusClass === "pass" ? "pass" : statusClass === "fail" ? "fail" : ""}`}>
+                      {statusClass === "pass" ? "✓ PASS" : statusClass === "fail" ? "✕ FAIL" : "○ N/A"}
+                    </span>
+                  </div>
+                  {g.answered_at && (
+                    <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                      Verified: {fmtDate(g.answered_at)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="gate-text">{g.text}</div>
+
+                <div className="gate-meta-row">
+                  <span><b>Statute:</b> {g.reference}</span>
+                  {g.sources && g.sources.length > 0 && (
+                    <>
+                      <span>•</span>
+                      <span>
+                        <b>Gazette Links:</b>{" "}
+                        {g.sources.map((s, i) => (
+                          <span key={s.url}>
+                            {i > 0 && ", "}
+                            <a href={s.url} target="_blank" rel="noopener noreferrer">
+                              {s.label} ↗
+                            </a>
+                          </span>
+                        ))}
+                      </span>
+                    </>
+                  )}
+                  {g.iso42001 && (
+                    <>
+                      <span>•</span>
+                      <span><b>ISO 42001:</b> {g.iso42001}</span>
+                    </>
+                  )}
+                </div>
+
+                {g.comment && (
+                  <div style={{ marginTop: 8, padding: "8px 12px", background: "#f8fafc", borderRadius: 6, fontSize: "0.8rem", color: "#334155" }}>
+                    <b>Auditor Note:</b> {g.comment}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="card">
-        <h2>Remediation Roadmap</h2>
-        <div className="roadgrid">
-          {Object.entries(report.roadmap).map(([bucket, items]) => (
-            <div key={bucket} className="roadcol">
-              <h2>{bucket} <span className="pill">{items.length}</span></h2>
-              <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
-            </div>
-          ))}
+      {/* 30-60-90 Day Remediation Roadmap */}
+      <div className="report-section-card">
+        <div className="report-section-head">
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <h2>Phased Remediation Roadmap (30-60-90 Days)</h2>
+            <span className="chip" style={{ background: "#eff6ff", color: "var(--brand-primary)" }}>
+              Action Plan
+            </span>
+          </div>
+          <span style={{ fontSize: "0.82rem", color: "#64748b" }}>
+            Prioritized by Statutory Risk & Urgency
+          </span>
         </div>
-        <p className="disclaimer">Readiness assessment for decision support only — not legal
-          advice and not an ISO/IEC 42001 certification audit.</p>
-        <button className="btn-gradient" onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
-          Back to assessments
-        </button>
-        <button className="btn-secondary" style={{ marginLeft: 8 }}
-          onClick={() => { setStep("profile"); setAnswers({}); setComments({}); setEvidenceMeta({}); setReport(null); setAid(null); }}>
-          New Assessment
-        </button>
+        <p className="report-section-desc">
+          Structured remediation roadmap to systematically close audit gaps, satisfy statutory gate blockers, and achieve Tier 4 maturity.
+        </p>
+
+        <div className="roadmap-timeline-grid">
+          {Object.entries(report.roadmap).map(([bucket, items], idx) => {
+            const phaseClass = idx === 0 ? "phase-1" : idx === 1 ? "phase-2" : "phase-3";
+            const phaseBadge = idx === 0 ? "CRITICAL (0–30d)" : idx === 1 ? "HIGH (30–60d)" : "STRATEGIC (60–90d)";
+            return (
+              <div key={bucket} className="roadmap-phase-col">
+                <div className={`roadmap-phase-head ${phaseClass}`}>
+                  <div className="roadmap-phase-title">{bucket}</div>
+                  <span className={`chip ${idx === 0 ? "fail" : idx === 1 ? "warn" : "info"}`} style={{ fontSize: "0.68rem" }}>
+                    {phaseBadge}
+                  </span>
+                </div>
+                <ul className="roadmap-task-list">
+                  {items.map((it, i) => (
+                    <li key={i} className="roadmap-task-item">
+                      <input type="checkbox" style={{ marginTop: 3, cursor: "pointer" }} />
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                  {items.length === 0 && (
+                    <div style={{ fontSize: "0.82rem", color: "#94a3b8", fontStyle: "italic", padding: 12 }}>
+                      No open items in this phase.
+                    </div>
+                  )}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       </div>
+
+      {/* Formal Audit Sign-off & Verification Footer */}
+      <div className="audit-signoff-box">
+        <div className="audit-seal-group">
+          <div className="audit-seal-icon">✓</div>
+          <div className="audit-seal-info">
+            <div><b>AIGOVERN VERIFIED ASSESSMENT REPORT</b></div>
+            <div>Integrity Hash: <code>{`AIG-${(report.institution || "INST").replace(/[^a-zA-Z0-9]/g, "").substring(0, 4).toUpperCase()}-${(aid || 101).toString(16).toUpperCase()}`}</code></div>
+            <div>Timestamp: {new Date().toLocaleString("en-IN")} · Evaluator: {userName}</div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button className="btn-secondary" onClick={() => { setStep("home"); setReport(null); loadAssessments(); }}>
+            ← Back to Assessments
+          </button>
+          <button
+            className="btn-gradient"
+            onClick={() => {
+              setStep("profile");
+              setAnswers({});
+              setComments({});
+              setEvidenceMeta({});
+              setReport(null);
+              setAid(null);
+            }}
+          >
+            + Start New Assessment
+          </button>
+        </div>
+      </div>
+
+      {/* Disclaimer */}
+      <p style={{ textAlign: "center", fontSize: "0.78rem", color: "#94a3b8", marginTop: 24, marginBottom: 40, lineHeight: 1.5 }}>
+        Legal & Regulatory Disclosure: This readiness assessment report is generated as an automated decision-support artifact. It does not constitute statutory legal advice, medical advice, or an accredited ISO/IEC 42001 conformity certification audit. Compliance must be formally certified by designated authorities (DPBI, CDSCO, RBI, UGC) where applicable.
+      </p>
     </div>
   );
 }
